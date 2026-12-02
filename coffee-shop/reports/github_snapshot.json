@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "configured": true,
+  "message": null,
+  "warnings": [],
+  "fetchedAt": "2026-12-02T12:20:40.343549+00:00",
+  "repository": {
+    "name": "ecommerce-pm-project",
+    "fullName": "saulemekhirbekova-beep/ecommerce-pm-project",
+    "private": false,
+    "description": null,
+    "defaultBranch": "main",
+    "branch": "main",
+    "projectPath": "coffee-shop",
+    "projectPathExists": true,
+    "openIssues": 0
+  },
+  "issuesTruncated": false,
+  "pullsTruncated": false,
+  "metrics": {
+    "totalTasks": 0,
+    "completedTasks": 0,
+    "openTasks": 0,
+    "overdueTasks": null,
+    "activeSprint": null,
+    "sprintProgress": null,
+    "projectRisks": [
+      {
+        "title": "Sprint мерзімі жоқ",
+        "evidence": "GitHub milestone немесе pm-config.json мерзімі табылмады.",
+        "source": "rule"
+      },
+      {
+        "title": "Кешігуді есептеуге due date жеткіліксіз",
+        "evidence": "Ашық тапсырманың барлығына milestone due_on немесе sprint аяқталу күні жоқ.",
+        "source": "rule"
+      }
+    ]
+  },
+  "sprints": [
+    {
+      "id": "sprint-1",
+      "name": "Sprint 1",
+      "available": false,
+      "period": null,
+      "start": null,
+      "end": null,
+      "milestone": null,
+      "milestoneState": null,
+      "total": null,
+      "completed": null,
+      "pending": null,
+      "overdue": null,
+      "progress": null,
+      "result": "Ақпарат жеткіліксіз",
+      "reason": "Sprint деректері GitHub-та жоқ және pm-config.json ішінде мерзім белгіленбеген.",
+      "tasks": {
+        "completed": [],
+        "pending": [],
+        "overdue": []
+      }
+    },
+    {
+      "id": "sprint-2",
+      "name": "Sprint 2",
+      "available": false,
+      "period": null,
+      "start": null,
+      "end": null,
+      "milestone": null,
+      "milestoneState": null,
+      "total": null,
+      "completed": null,
+      "pending": null,
+      "overdue": null,
+      "progress": null,
+      "result": "Ақпарат жеткіліксіз",
+      "reason": "Sprint деректері GitHub-та жоқ және pm-config.json ішінде мерзім белгіленбеген.",
+      "tasks": {
+        "completed": [],
+        "pending": [],
+        "overdue": []
+      }
+    }
+  ],
+  "pullRequests": {
+    "fetched": 0,
+    "open": 0,
+    "closed": 0,
+    "truncated": false
+  },
+  "commits": {
+    "fetched": 5,
+    "truncated": false
+  },
+  "labels": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "missing": [
+    "milestones",
+    "sprint periods",
+    "due dates"
+  ]
+}

@@ -60,6 +60,7 @@ class App {
                 { label: 'Асхана', section: 'kitchen' },
                 { label: 'Қойма', section: 'warehouse' },
                 { label: 'Пікірлер', section: 'reviews' },
+                { label: 'PM AI Assistant', section: 'pm' },
                 { label: 'Админ панель', section: 'admin' }
             ],
             manager: [
@@ -69,6 +70,7 @@ class App {
                 { label: 'Брондау', section: 'reservations' },
                 { label: 'Клиенттер', section: 'customers' },
                 { label: 'Пікірлер', section: 'reviews' },
+                { label: 'PM AI Assistant', section: 'pm' },
                 { label: 'Төлемдер', section: 'payments' },
                 { label: 'Персонал', section: 'staff' },
                 { label: 'Асхана', section: 'kitchen' },
@@ -186,6 +188,9 @@ class App {
                 break;
             case 'reviews':
                 reviewsModule.render();
+                break;
+            case 'pm':
+                pmAssistant.render();
                 break;
             case 'banquet':
                 banquetModule.render();
