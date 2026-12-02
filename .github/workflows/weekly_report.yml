@@ -1,0 +1,39 @@
+name: Weekly PM report
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require a reachable AI endpoint
+        env:
+          PM_AI_ENDPOINT: ${{ secrets.PM_AI_ENDPOINT }}
+        run: |
+          if [ -z "$PM_AI_ENDPOINT" ]; then
+            echo "PM_AI_ENDPOINT құпиясы жоқ. GitHub Actions жергілікті Ollama-ға қосыла алмайды. Жалған есеп жасалмайды."
+            exit 1
+          fi
+      - name: Build the Sprint report from GitHub
+        working-directory: coffee-shop
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PM_GITHUB_REPOSITORY: ${{ github.repository }}
+          PM_AI_ENDPOINT: ${{ secrets.PM_AI_ENDPOINT }}
+          PM_AI_API_KEY: ${{ secrets.PM_AI_API_KEY }}
+          PM_AI_MODEL: ${{ secrets.PM_AI_MODEL }}
+        run: python pm_ai/main.py report --sprint all
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pm-reports
+          path: coffee-shop/reports
+          if-no-files-found: warn

@@ -1,0 +1,37 @@
+{
+  "github": {
+    "owner": "saulemekhirbekova-beep",
+    "repo": "ecommerce-pm-project",
+    "branch": "main",
+    "projectPath": "coffee-shop",
+    "apiBase": "https://api.github.com"
+  },
+  "sprints": [
+    {
+      "id": "sprint-1",
+      "name": "Sprint 1",
+      "start": null,
+      "end": null,
+      "milestone": "Sprint 1"
+    },
+    {
+      "id": "sprint-2",
+      "name": "Sprint 2",
+      "start": null,
+      "end": null,
+      "milestone": "Sprint 2"
+    }
+  ],
+  "ollama": {
+    "baseUrl": "http://127.0.0.1:11434",
+    "model": "qwen2.5:1.5b",
+    "temperature": 0,
+    "numPredict": 700,
+    "timeoutSec": 180
+  },
+  "limits": {
+    "maxIssuePages": 5,
+    "maxPullPages": 3,
+    "maxCommits": 30
+  }
+}
