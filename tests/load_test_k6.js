@@ -1,4 +1,4 @@
-// DressCo витринасына жүктеме.
+// Кофейня бетіне жүктеме.
 // Әдепкі: 5 VU, 30 с, NFR-01 табалдырығы p95 < 800 мс.
 // Науқан стресі (SLO емес): SCENARIO=campaign k6 run tests/load_test_k6.js
 // Витрина: docker compose -f docker-compose.monitoring.yml up -d

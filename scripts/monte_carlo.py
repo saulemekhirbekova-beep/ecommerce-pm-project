@@ -78,7 +78,7 @@ def save_plot(samples: list[int], path: Path) -> str:
     axis.hist(values, bins=bins, color="#1f4e79", edgecolor="white", align="left")
     axis.set_xlabel("Апта")
     axis.set_ylabel("Жүгіру саны")
-    axis.set_title(f"DressCo Монте-Карло, n={RUNS}, seed={SEED}")
+    axis.set_title(f"Монте-Карло, n={RUNS}, seed={SEED}")
     figure.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=120)

@@ -1,4 +1,4 @@
-# DressCo демо-стенді: статикалық витрина және Uptime Kuma.
+# Кофейня беті және Uptime Kuma. AI үшін node server.js керек.
 # Көтеру: docker compose -f docker-compose.monitoring.yml up -d
 # Витрина: http://127.0.0.1:8080/
 # Kuma:    http://127.0.0.1:3001/
@@ -9,7 +9,7 @@ services:
   storefront:
     image: nginx:1.27-alpine
     volumes:
-      - ./anon-ecommerce-website-master:/usr/share/nginx/html:ro
+      - ./кофейня:/usr/share/nginx/html:ro
     ports:
       - "8080:80"
     restart: unless-stopped

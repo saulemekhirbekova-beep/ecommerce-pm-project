@@ -7,31 +7,30 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = ROOT / "anon-ecommerce-website-master" / "index.html"
-JS = ROOT / "anon-ecommerce-website-master" / "assets" / "js" / "script.js"
+APP = ROOT / "кофейня"
+HTML = APP / "index.html"
+SERVER = APP / "server.js"
 REQUIRED = [
     ROOT / "docs" / "README.md",
-    ROOT / "scripts" / "build_numbers.py",
-    ROOT / "scripts" / "data" / "stories.csv",
+    HTML,
+    SERVER,
+    APP / "js" / "reviews.js",
 ]
 
 
 def main() -> int:
     errors: list[str] = []
-    for path in REQUIRED + [HTML, JS]:
+    for path in REQUIRED:
         if not path.exists():
             errors.append(f"жоқ файл: {path.relative_to(ROOT)}")
     if HTML.exists():
         text = HTML.read_text(encoding="utf-8")
-        titles = len(re.findall(r'class="showcase-title"', text))
-        if titles < 1:
-            errors.append("index.html ішінде showcase-title жоқ")
-    if JS.exists():
-        js = JS.read_text(encoding="utf-8")
-        if "localStorage" in js or "fetch(" in js:
-            errors.append("script.js күтпеген жерден себет немесе желі шақыруын қамтиды; NFR құжатын жаңартыңыз")
+        if "js/reviews.js" not in text:
+            errors.append("кофейня/index.html пікір модулін қоспайды")
+    if SERVER.exists() and "/api/ai/analyze" not in SERVER.read_text(encoding="utf-8"):
+        errors.append("server.js ішінде /api/ai/analyze жоқ")
     secret = re.compile(r"-----BEGIN (RSA |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}")
-    for path in (HTML, JS):
+    for path in (HTML, SERVER):
         if path.exists() and secret.search(path.read_text(encoding="utf-8", errors="ignore")):
             errors.append(f"құпия үлгісі: {path.name}")
     if errors:
@@ -39,7 +38,7 @@ def main() -> int:
         for item in errors:
             print(" -", item)
         return 1
-    print("CI OK: витрина, құжаттар және құпия-үлгі тексерілді")
+    print("CI OK: кофейня, құжаттар және құпия-үлгі тексерілді")
     return 0
 
 

@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).resolve().parent / "data"
 OUT = Path(__file__).resolve().parent / "output"
-HTML = ROOT / "anon-ecommerce-website-master" / "index.html"
-JS = ROOT / "anon-ecommerce-website-master" / "assets" / "js" / "script.js"
+HTML = ROOT / "кофейня" / "index.html"
+JS = ROOT / "кофейня" / "server.js"
 
 # ҚР Ұлттық Банкі, ресми бағам, 2026-11-13
 # https://nationalbank.kz/kz/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut

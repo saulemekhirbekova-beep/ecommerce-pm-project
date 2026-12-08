@@ -1,8 +1,6 @@
-"""DressCo себет ережесі және витрина smoke-тесті.
+"""Тапсырыс ережесі және кофейня бетінің smoke-тесті.
 
-Витринада HTTP API жоқ (ADR-0002). Сондықтан себет пен өтініш
-жергілікті функциямен тексеріледі, витрина файлдан оқылады.
-Желі шақырылмайды. PAN сақталмайды.
+Желі шақырылмайды. Карта нөмірі сақталмайды.
 """
 
 from __future__ import annotations
@@ -13,7 +11,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = ROOT / "anon-ecommerce-website-master" / "index.html"
+HTML = ROOT / "кофейня" / "index.html"
 
 PAN_NAME = re.compile(r"\b(pan|cvv|cardnumber)\b", re.I)
 
@@ -65,18 +63,18 @@ def test_empty_cart() -> None:
 
 def test_add_and_total() -> None:
     cart = Cart()
-    cart.add("dress", 18_000, 2)
-    cart.add("belt", 7_000, 1)
-    assert cart.total() == 43_000
+    cart.add("latte", 1200, 2)
+    cart.add("cheesecake", 1800, 1)
+    assert cart.total() == 4_200
     assert not cart.empty()
 
 
 def test_reject_non_positive() -> None:
     cart = Cart()
     with pytest.raises(ValueError):
-        cart.add("dress", 0, 1)
+        cart.add("latte", 0, 1)
     with pytest.raises(ValueError):
-        cart.add("dress", 18_000, 0)
+        cart.add("latte", 1200, 0)
 
 
 def test_phone_mask() -> None:
@@ -90,7 +88,7 @@ def test_phone_rejects_short() -> None:
 
 def test_order_requires_consent() -> None:
     cart = Cart()
-    cart.add("dress", 18_000)
+    cart.add("latte", 1200)
     status, reason = submit_order(cart, "+77000000001", False, {})
     assert (status, reason) == (400, "consent")
 
@@ -102,24 +100,23 @@ def test_order_rejects_empty_cart() -> None:
 
 def test_order_rejects_pan() -> None:
     cart = Cart()
-    cart.add("dress", 18_000)
+    cart.add("latte", 1200)
     status, reason = submit_order(cart, "+77000000001", True, {"pan": "4111"})
     assert (status, reason) == (400, "pan")
 
 
 def test_order_created() -> None:
     cart = Cart()
-    cart.add("dress", 18_000)
-    status, reason = submit_order(cart, "+7 700 000 00 01", True, {"sku": "dress"})
+    cart.add("latte", 1200)
+    status, reason = submit_order(cart, "+7 700 000 00 01", True, {"sku": "latte"})
     assert (status, reason) == (201, "accepted")
 
 
 def test_promo_does_not_change_total() -> None:
-    assert apply_promo(18_000, "DRESS10") == 18_000
+    assert apply_promo(1_200, "LATTE") == 1_200
 
 
-def test_storefront_has_catalog_and_no_pan() -> None:
+def test_cafe_page_has_reviews_and_no_pan() -> None:
     text = HTML.read_text(encoding="utf-8")
-    assert len(re.findall(r'class="showcase-title"', text)) >= 1
-    assert len(re.findall(r'class="price">\$', text)) == 42
+    assert "js/reviews.js" in text
     assert not PAN_NAME.search(text)
