@@ -1,0 +1,10 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const root = path.resolve(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "кофейня", "index.html"), "utf8");
+const server = fs.readFileSync(path.join(root, "кофейня", "server.js"), "utf8");
+assert.ok(html.includes("reviews.js"), "пікір скрипті қосылмаған");
+assert.ok(server.includes("/api/ai/analyze"), "AI бағыты жоқ");
+assert.ok(fs.existsSync(path.join(root, "docs", "ai", "ADR-002-ai-function.md")));
+console.log("cafe files ok");

@@ -1,22 +1,25 @@
-# Жоба артефактілері, 1–12 апта
+# Жоба артефактілері, 1–15 апта
 
-1–11 апта DressCo киім дүкенінің басқару құжаттары. Сол апталардың тексеруі `anon-ecommerce-website-master` витринасын оқиды, сондықтан ол қалта өз орнында қалды.
-
-12-аптадан бастап жұмыс істейтін өнім — `coffee-shop`: кофейняны басқару жүйесі (мәзір, тапсырыс, брон, пікір, қойма). Интернет-дүкен витринасының орнына осы қосымша қойылды.
+Өнім: Астана, Достық 13 мекенжайындағы бір мейрамхананың басқару жүйесі. Код: `кофейня/`.
 
 | Апта | Файл |
 | --- | --- |
 | 1 | [lab01_market_and_case.md](lab01_market_and_case.md) |
 | 2 | [lab02_adr_delivery_model.md](lab02_adr_delivery_model.md) |
-| 3 | [lab03_business_case_charter.md](lab03_business_case_charter.md), `scripts/financial_model.py` |
+| 3 | [lab03_business_case_charter.md](lab03_business_case_charter.md) |
 | 4 | [lab04_requirements_storymap.md](lab04_requirements_storymap.md) |
 | 5 | [lab05_wbs_releases_raci.md](lab05_wbs_releases_raci.md) |
-| 6 | [lab06_estimation.md](lab06_estimation.md), `scripts/monte_carlo.py` |
+| 6 | [lab06_estimation.md](lab06_estimation.md), [lab06_client_slide.md](lab06_client_slide.md), `scripts/cafe_forecast.js` |
 | 7 | [lab07_risks_security_compliance.md](lab07_risks_security_compliance.md) |
 | 8 | [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md) |
 | 9 | [lab09_sprints_flow_metrics.md](lab09_sprints_flow_metrics.md) |
-| 10 | [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md), `.github/workflows/ci.yml`, `scripts/dora_metrics.py` |
-| 11 | [lab11_qa_uat_operations.md](lab11_qa_uat_operations.md): сапа қақпасы, 10 UAT, кінәсіз postmortem, төлем runbook. Стенд: `docker-compose.monitoring.yml`. Тест: `tests/test_smoke_api.py`, `tests/load_test_k6.js` |
-| 12 | [ai/README.md](ai/README.md): 6 құжат, 32 эталон, Qwen өлшемі, API/GPU құны, тәуекел, ADR-002 |
+| 10 | [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md) |
+| 11 | [lab11_qa_uat_operations.md](lab11_qa_uat_operations.md) |
+| 12 | [ai/README.md](ai/README.md) |
+| 13 | [lab13_pm_assistant.md](lab13_pm_assistant.md) |
+| 14 | [lab14_portfolio.md](lab14_portfolio.md), [lab14_dashboard.html](lab14_dashboard.html) |
+| 15 | [lab15_defense.md](lab15_defense.md), [lab15_lessons.md](lab15_lessons.md) |
 
-1–11 аптаның есеп күні: 2026-11-13. 12-аптаның есеп күні: 2026-11-25. Қайталау: `node scripts/eval_reviews.mjs`. Кофейня: `coffee-shop` қалтасында `node server.js`, содан кейін `http://localhost:8080`.
+Есеп күні: 2026-12-08. 12-аптаның өлшемі 2026-11-25. Іске қосу: `кофейня` қалтасында `node server.js`, содан кейін `http://localhost:8080`.
+
+`anon-ecommerce-website-master` ескі автоматты тексеру үшін қалды. Ол осы курстың өнімі емес.
