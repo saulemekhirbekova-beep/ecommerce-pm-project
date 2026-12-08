@@ -1,0 +1,25 @@
+name: PM status facts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/cafe_forecast.js
+      - scripts/wsjf.js
+      - docs/lab06_estimation.md
+      - docs/lab14_portfolio.md
+      - .github/workflows/pm-status.yml
+
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Оқулық болжам
+        run: node scripts/cafe_forecast.js
+      - name: WSJF кезегі
+        run: node scripts/wsjf.js

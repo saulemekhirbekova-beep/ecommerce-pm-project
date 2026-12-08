@@ -1,0 +1,21 @@
+# Laboratoriya
+
+Барлық 15 апта бір өнімге жазылған: Астана, Достық 13, қалта `кофейня/`. Есеп күні: 2026-12-08. 12-апта өлшемі: 2026-11-25.
+
+| Апта | Не істелді | Құжат |
+| --- | --- | --- |
+| 1 | 10 бос орын, құзырет картасы, Healthcare.gov, жоба карточкасы | [lab01](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab01_market_and_case.md) |
+| 2 | Гибридті жеткізу, ADR-001, ADR-002, ADR-003 | [lab02](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab02_adr_delivery_model.md) |
+| 3 | Ештеңе жасамау / сатып алу / құрастыру, хостинг болжамы, жарғы. ROI жазылмаған | [lab03](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab03_business_case_charter.md) |
+| 4 | Мүдделі тарап, story map, backlog, NFR-1…NFR-5 | [lab04](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab04_requirements_storymap.md) |
+| 5 | WBS 3-деңгей, 5 пакет, R1–R3, RACI, WIP 2 | [lab05](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_wbs_releases_raci.md) |
+| 6 | Оқулық қатардан болжам. P50 9, P95 10. Бұл өлшенген жылдамдық емес | [lab06](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab06_estimation.md) |
+| 7 | 20 тәуекел, RAID, қауіп моделі, сәйкестік | [lab07](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab07_risks_security_compliance.md) |
+| 8 | SoW, оқулық SLO, төленген шот 0 | [lab08](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab08_sow_sla_budget.md) |
+| 9 | Бағандар, екі кезең, ретро. Цикл уақыты өлшенбеген | [lab09](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab09_sprints_flow_metrics.md) |
+| 10 | GitHub Actions. Өндірістік DORA жоқ, өйткені жария сервер жоқ | [lab10](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab10_cicd_dora_release.md) |
+| 11 | UAT 10 қатар, кінәсіз postmortem, runbook | [lab11](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab11_qa_uat_operations.md) |
+| 12 | 32 эталон, жергілікті Qwen, құн салыстыруы, ADR-002 | [ai](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/ai/README.md) |
+| 13 | Апталық есеп скрипті. Модель мәтіні есеп ретінде алынбады | [lab13](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab13_pm_assistant.md) |
+| 14 | 10 бастама, WSJF, сары статус, 4 апта сырғудың 3 нұсқасы | [lab14](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab14_portfolio.md) |
+| 15 | Қорғау жоспары, 5 сабақ, түйіндеме | [lab15](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab15_defense.md) |
