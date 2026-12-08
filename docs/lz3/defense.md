@@ -1,6 +1,6 @@
 # 5 минуттық қорғау
 
-Слайд файлы: [defense-presentation.pptx](defense-presentation.pptx). Сандар [business-case.md](business-case.md) және [finmodel.ods](finmodel.ods) файлымен бірдей.
+Сандар [business-case.md](business-case.md) және [finmodel.md](finmodel.md) файлымен бірдей.
 
 ## 1. Тақырып
 

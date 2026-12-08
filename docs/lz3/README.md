@@ -2,14 +2,12 @@
 
 Кофейня, Астана, Достық 13. Есеп күні: 2026-12-09. Орындаған: `saulemekhirbekova-beep`.
 
-Word және PowerPoint файлдарын GitHub беттің ішінде салмайды, сондықтан оларда «View raw» тұрады. Оқылатын мәтін осы бетте және төмендегі `.md` файлдарда.
+Оқылатын беттер:
 
-| Көрінетін бет | Жүктелетін файл |
-| --- | --- |
-| [Бизнес-кейс](business-case.md) | [business-case.docx](business-case.docx) |
-| [Жарғы](project-charter.md) | [project-charter.docx](project-charter.docx) |
-| [5 минуттық қорғау](defense.md) | [defense-presentation.pptx](defense-presentation.pptx) |
-| Формулалар | [finmodel.ods](finmodel.ods) |
+- [Бизнес-кейс](business-case.md)
+- [Жарғы](project-charter.md)
+- [5 минуттық қорғау](defense.md)
+- [Формулалар](finmodel.md)
 
 ## Қорытынды сан
 

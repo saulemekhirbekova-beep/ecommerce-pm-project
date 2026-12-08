@@ -2,7 +2,7 @@
 
 Есеп күні: 2026-12-09. Кім орындады: `saulemekhirbekova-beep`. Өнім қалтасы: `кофейня`. Код, дизайн және функция өзгертілмеді. Көкжиек есептен бұрын 3 жыл деп бекітілді.
 
-Формулалар: [finmodel.ods](finmodel.ods). Жүктелетін Word көшірмесі: [business-case.docx](business-case.docx).
+Формулалар: [finmodel.md](finmodel.md).
 
 ## 1. Қазіргі мәселе
 
