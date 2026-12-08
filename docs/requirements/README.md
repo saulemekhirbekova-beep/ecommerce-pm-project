@@ -5,7 +5,13 @@
 | Файл | Не |
 | --- | --- |
 | [function-audit.md](function-audit.md) | Дайын, толық емес, жоқ функциялар |
-| [stakeholders.md](stakeholders.md) | Мүдделі тарап және ықпал матрицасы |
+| [stakeholder_matrix.md](stakeholder_matrix.md) | Мүдделі тарап және ықпал матрицасы |
+| [communication_plan.md](communication_plan.md) | Байланыс жоспары |
+| [interview_customer.md](interview_customer.md) | Клиент сұхбатының үлгісі. Жауап бос |
+| [interview_user.md](interview_user.md) | Қызметкер сұхбатының үлгісі. Жауап бос |
+| [story_map.md](story_map.md), [story_map.png](story_map.png) | Пайдаланушы жолы және MVP сызығы |
+| [user_stories.md](user_stories.md) | 20 тарих. Жаңасы қосылмады, шек толы |
+| [nfr_specification.md](nfr_specification.md) | 14 НФТ |
 | [communication-plan.md](communication-plan.md) | Хабар және сұрақ ережесі |
 | [interview-customer.md](interview-customer.md) | Иесімен сұхбат жоспары. Жауап бос |
 | [interview-user.md](interview-user.md) | Қызметкермен сұхбат жоспары. Жауап бос |

@@ -25,7 +25,7 @@ const staffModule = {
             admin: 'Админ',
             manager: 'Менеджер',
             chef: 'Аспаз',
-            waiter: 'Официант',
+            waiter: 'Даяшы',
             cashier: 'Кассир'
         };
 
@@ -36,7 +36,7 @@ const staffModule = {
                         <tr>
                             <th>ID</th>
                             <th>Аты</th>
-                            <th>Логин</th>
+                            <th>Пайдаланушы аты</th>
                             <th>Рөл</th>
                             <th>Әрекеттер</th>
                         </tr>
@@ -82,11 +82,11 @@ const staffModule = {
                         <input type="text" id="staffName" value="${staff?.name || ''}" required>
                     </div>
                     <div class="form-group">
-                        <label>Логин:</label>
+                        <label>Пайдаланушы аты:</label>
                         <input type="text" id="staffUsername" value="${staff?.username || ''}" required>
                     </div>
                     <div class="form-group">
-                        <label>${isEdit ? 'Жаңа пароль (өзгертпеу үшін бос қалдырыңыз):' : 'Пароль:'}</label>
+                        <label>${isEdit ? 'Жаңа құпия сөз (өзгертпеу үшін бос қалдырыңыз):' : 'Құпия сөз:'}</label>
                         <input type="password" id="staffPassword" ${isEdit ? '' : 'required'}>
                     </div>
                     <div class="form-group">
@@ -96,7 +96,7 @@ const staffModule = {
                             <option value="admin" ${staff?.role === 'admin' ? 'selected' : ''}>Админ</option>
                             <option value="manager" ${staff?.role === 'manager' ? 'selected' : ''}>Менеджер</option>
                             <option value="chef" ${staff?.role === 'chef' ? 'selected' : ''}>Аспаз</option>
-                            <option value="waiter" ${staff?.role === 'waiter' ? 'selected' : ''}>Официант</option>
+                            <option value="waiter" ${staff?.role === 'waiter' ? 'selected' : ''}>Даяшы</option>
                             <option value="cashier" ${staff?.role === 'cashier' ? 'selected' : ''}>Кассир</option>
                         </select>
                     </div>
@@ -134,7 +134,7 @@ const staffModule = {
             auth.showNotification('Қызметкер сәтті өзгертілді!');
         } else {
             if (!password) {
-                auth.showNotification('Пароль енгізіңіз!', 'error');
+                auth.showNotification('Құпия сөзді енгізіңіз!', 'error');
                 return;
             }
             storage.create('users', {

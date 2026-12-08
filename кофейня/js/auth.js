@@ -154,7 +154,7 @@ class Auth {
                     admin: 'Админ',
                     manager: 'Менеджер',
                     chef: 'Аспаз',
-                    waiter: 'Официант',
+                    waiter: 'Даяшы',
                     cashier: 'Кассир',
                     guest: 'Қонақ'
                 };
