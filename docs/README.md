@@ -6,7 +6,7 @@
 | --- | --- |
 | 1 | [lab01_market_and_case.md](lab01_market_and_case.md) |
 | 2 | [lab02_adr_delivery_model.md](lab02_adr_delivery_model.md) |
-| 3 | [lab03_business_case_charter.md](lab03_business_case_charter.md) |
+| 3 | [lab03_business_case_charter.md](lab03_business_case_charter.md), [finmodel.ods](finmodel.ods) |
 | 4 | [lab04_requirements_storymap.md](lab04_requirements_storymap.md) |
 | 5 | [lab05_wbs_releases_raci.md](lab05_wbs_releases_raci.md) |
 | 6 | [lab06_estimation.md](lab06_estimation.md), [lab06_client_slide.md](lab06_client_slide.md), `scripts/cafe_forecast.js` |

@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | 10 бос орын, құзырет картасы, Healthcare.gov, жоба карточкасы | [lab01](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab01_market_and_case.md) |
 | 2 | Гибридті жеткізу, ADR-001, ADR-002, ADR-003 | [lab02](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab02_adr_delivery_model.md) |
-| 3 | Ештеңе жасамау / сатып алу / құрастыру, хостинг болжамы, жарғы. ROI жазылмаған | [lab03](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab03_business_case_charter.md) |
+| 3 | Төрт нұсқа, 3 жылдық TCO, жорамал ROI, жарғы, finmodel.ods | [lab03](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab03_business_case_charter.md) |
 | 4 | Мүдделі тарап, story map, backlog, NFR-1…NFR-5 | [lab04](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab04_requirements_storymap.md) |
 | 5 | WBS 3-деңгей, 5 пакет, R1–R3, RACI, WIP 2 | [lab05](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_wbs_releases_raci.md) |
 | 6 | Оқулық қатардан болжам. P50 9, P95 10. Бұл өлшенген жылдамдық емес | [lab06](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab06_estimation.md) |

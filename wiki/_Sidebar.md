@@ -6,3 +6,4 @@
 * [Sheshimder](Sheshimder)
 * [Qabyldau](Qabyldau)
 * [Bailanys](Bailanys)
+* [Журнал сдач](Zhurnal-sdach)
