@@ -4,6 +4,8 @@
 
 15 аптаның құжаттары: [docs/README.md](docs/README.md).
 
+ЛЗ 5: [docs/lab05_summary.md](docs/lab05_summary.md). Бұрынғы қысқа жазба [docs/lab05_wbs_releases_raci.md](docs/lab05_wbs_releases_raci.md) өз орнында.
+
 Іске қосу:
 
 ```
