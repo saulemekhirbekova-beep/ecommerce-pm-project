@@ -12,7 +12,7 @@
 | 6 | Оқулық қатардан болжам. P50 9, P95 10. Бұл өлшенген жылдамдық емес | [lab06](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab06_estimation.md) |
 | 7 | 20 тәуекел, RAID, қауіп моделі, сәйкестік | [lab07](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab07_risks_security_compliance.md) |
 | 8 | SoW, SLO 99%, SLA 98%, жоспар 65 549,04 теңге, төленген шот 0 | [lab08](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab08/README.md) |
-| 9 | Бағандар, екі кезең, ретро. Цикл уақыты өлшенбеген | [lab09](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab09_sprints_flow_metrics.md) |
+| 9 | Екі симуляциялық спринт. Review тар орны. Нақты GitHub cycle time жоқ | [lab09](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab09/README.md) |
 | 10 | GitHub Actions. Өндірістік DORA жоқ, өйткені жария сервер жоқ | [lab10](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab10_cicd_dora_release.md) |
 | 11 | UAT 10 қатар, кінәсіз postmortem, runbook | [lab11](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab11_qa_uat_operations.md) |
 | 12 | 32 эталон, жергілікті Qwen, құн салыстыруы, ADR-002 | [ai](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/ai/README.md) |

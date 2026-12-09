@@ -61,6 +61,23 @@ docs/lab08/
 
 </details>
 
+<details>
+<summary>ЛЗ 9</summary>
+
+docs/lab09/
+
+- [README.md](docs/lab09/README.md)
+- [board_workflow.md](docs/lab09/board_workflow.md)
+- [sprint_comparison.md](docs/lab09/sprint_comparison.md)
+- [retrospective.md](docs/lab09/retrospective.md)
+- [sprint_1_cfd.png](docs/lab09/sprint_1_cfd.png)
+- [sprint_2_cfd.png](docs/lab09/sprint_2_cfd.png)
+- [sprint_metrics.xlsx](docs/lab09/sprint_metrics.xlsx)
+
+Ескі қысқа жазба: [docs/lab09_sprints_flow_metrics.md](docs/lab09_sprints_flow_metrics.md).
+
+</details>
+
 Іске қосу:
 
 ```

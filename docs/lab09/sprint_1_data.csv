@@ -1,0 +1,7 @@
+task_id,issue_id,task_name,sprint,data_source,github_state,github_note,ready_date,in_progress_date,review_date,done_date,simulated_status,days_backlog,days_ready,days_in_progress,days_review,days_done,cycle_time_days
+S1-01,38,Қонақ мәзірді құпия сөзсіз ашады,1,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-16,2026-11-16,2026-11-17,2026-11-19,Done,0,0,1,2,2,3
+S1-02,25,Қызметкер өз рөлімен кіреді,1,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-16,2026-11-16,2026-11-18,2026-11-20,Done,0,0,2,2,1,4
+S1-03,26,Даяшы үстелге тапсырыс ашады,1,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-16,2026-11-17,2026-11-19,,Review,0,1,2,2,0,
+S1-04,27,Аспаз тапсырыс күйін ауыстырады,1,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-17,2026-11-18,2026-11-20,,Review,1,1,2,1,0,
+S1-05,28,Кассир төлемді белгілейді,1,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-18,2026-11-19,,,In Progress,2,1,2,0,0,
+S1-06,29,Қонақ пікір қалдырады,1,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-19,,,,Ready,3,2,0,0,0,
