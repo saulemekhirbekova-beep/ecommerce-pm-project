@@ -78,6 +78,18 @@ docs/lab09/
 
 </details>
 
+<details>
+<summary>ЛЗ 10</summary>
+
+- [.github/workflows/ci.yml](.github/workflows/ci.yml)
+- [scripts/dora.py](scripts/dora.py)
+- [dashboard/app.py](dashboard/app.py)
+- [docs/lab10/README.md](docs/lab10/README.md)
+
+Ескі қысқа жазба: [docs/lab10_cicd_dora_release.md](docs/lab10_cicd_dora_release.md).
+
+</details>
+
 Іске қосу:
 
 ```

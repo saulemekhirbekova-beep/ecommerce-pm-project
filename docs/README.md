@@ -13,7 +13,7 @@
 | 7 | [lab07_risks_security_compliance.md](lab07_risks_security_compliance.md), [security/lab07_summary.md](security/lab07_summary.md) |
 | 8 | [lab08/README.md](lab08/README.md), [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md) |
 | 9 | [lab09/README.md](lab09/README.md), [lab09_sprints_flow_metrics.md](lab09_sprints_flow_metrics.md) |
-| 10 | [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md) |
+| 10 | [lab10/README.md](lab10/README.md), [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md) |
 | 11 | [lab11_qa_uat_operations.md](lab11_qa_uat_operations.md) |
 | 12 | [ai/README.md](ai/README.md) |
 | 13 | [lab13_pm_assistant.md](lab13_pm_assistant.md) |

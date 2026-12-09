@@ -1,0 +1,36 @@
+{
+  "source": "github_api",
+  "simulated": false,
+  "repo": "saulemekhirbekova-beep/ecommerce-pm-project",
+  "fetched_at": "2026-12-09T07:36:30.814289+00:00",
+  "auth": "GH_TOKEN",
+  "counts": {
+    "commits": 37,
+    "pull_requests": 4,
+    "workflow_runs": 43,
+    "deployments": 0,
+    "deployment_statuses": 0
+  },
+  "metrics": {
+    "deployment_frequency": {
+      "status": "NOT AVAILABLE",
+      "value": null,
+      "reason": "GitHub Deployments тізімі бос. CI сәттілігі deploy емес."
+    },
+    "lead_time_for_changes": {
+      "status": "NOT AVAILABLE",
+      "value": null,
+      "reason": "Сәтті deployment жоқ. Commit пен PR merge уақыты lead time емес."
+    },
+    "change_failure_rate": {
+      "status": "NOT AVAILABLE",
+      "value": null,
+      "reason": "GitHub Deployments тізімі бос. CI сәттілігі deploy емес."
+    },
+    "time_to_restore": {
+      "status": "NOT AVAILABLE",
+      "value": null,
+      "reason": "Инцидент журналында нақты оқиға жоқ. API бұл уақытты бермейді."
+    }
+  }
+}
