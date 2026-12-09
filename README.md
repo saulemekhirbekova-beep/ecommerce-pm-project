@@ -95,6 +95,7 @@ docs/lab09/
 
 - [docs/lab11/README.md](docs/lab11/README.md)
 - [docs/lab11/uat-tester-guide.md](docs/lab11/uat-tester-guide.md)
+- [docs/lab11/evidence/README.md](docs/lab11/evidence/README.md)
 - [docs/lab11/load-test.md](docs/lab11/load-test.md)
 - [tests/test_lab11_api.py](tests/test_lab11_api.py)
 - [tests/load/static_page.js](tests/load/static_page.js)

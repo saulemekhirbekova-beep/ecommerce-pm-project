@@ -12,6 +12,7 @@
 | [uat-scenarios.md](uat-scenarios.md) | Қабылдау сценарийлері |
 | [uat-protocol.md](uat-protocol.md) | Хаттама үлгісі |
 | [uat-tester-guide.md](uat-tester-guide.md) | Сыртқы тексерушіге нұсқаулық |
+| [evidence/README.md](evidence/README.md) | Скриншот қалтасы. Сурет әлі жоқ |
 | [postmortem.md](postmortem.md) | Оқу оқиғасы |
 | [runbook.md](runbook.md) | Қолданба ашылмаса |
 | [load-test.md](load-test.md) | k6 іске қосу |
