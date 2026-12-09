@@ -35,7 +35,7 @@ Git тарихын Gitleaks оқи алмады: `finmodel.ods` blob қатес�
 
 PR #49 қосылған: https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/pull/49. Ол жабық. Жаңа PR ашылмады, `main` қайта қосылмады. Кейінгі түзету `feature/lab10-cicd-dora` тармағында қалады.
 
-Жасыл жүгіріс, Actions v4/v5: https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48254388754. Ұзақтығы шамамен 27 секунд. Артефакт: `coffee-shop-static`, 89088 байт. Бірінші жүгіріс Gitleaks өз файлын оқып қызыл болған. v7 жүгірісі осы есептен кейінгі Actions сілтемесімен тексеріледі. Ол әлі жоқ кезде жасыл деп жазылмайды.
+Жасыл жүгіріс, Actions v7: https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48256567257. Ұзақтығы 18 секунд. Барлық кезең success. Node.js 20 ескертуі жоқ. Артефакт сол жүгірісте сақталды. Бұрынғы v4 жүгіріс те жасыл: https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48254388754. Бірінші жүгіріс Gitleaks өз файлын оқып қызыл болған.
 
 ## DORA
 
