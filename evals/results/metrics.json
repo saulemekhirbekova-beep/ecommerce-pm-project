@@ -1,0 +1,405 @@
+{
+  "keyword_count": 68,
+  "examples": 32,
+  "threshold": 0.5,
+  "baseline": {
+    "name": "baseline",
+    "accuracy": 0.75,
+    "macro_f1": 0.6873,
+    "report": {
+      "Positive": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 8.0
+      },
+      "Negative": {
+        "precision": 0.8461538461538461,
+        "recall": 0.7857142857142857,
+        "f1-score": 0.8148148148148148,
+        "support": 14.0
+      },
+      "Neutral": {
+        "precision": 0.42857142857142855,
+        "recall": 0.75,
+        "f1-score": 0.5454545454545454,
+        "support": 4.0
+      },
+      "Mixed": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 6.0
+      },
+      "accuracy": 0.75,
+      "macro avg": {
+        "precision": 0.7686813186813186,
+        "recall": 0.7172619047619048,
+        "f1-score": 0.6872895622895623,
+        "support": 32.0
+      },
+      "weighted avg": {
+        "precision": 0.8112637362637363,
+        "recall": 0.75,
+        "f1-score": 0.7406355218855218,
+        "support": 32.0
+      }
+    },
+    "abstain": 0,
+    "errors": [
+      {
+        "id": "E04",
+        "gold": "Mixed",
+        "predicted": "Positive",
+        "text": "Бағасы қымбат, бірақ стейк дәмді еді."
+      },
+      {
+        "id": "E05",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Үстел майлы және майлық жоқ, отыру жағымсыз болды."
+      },
+      {
+        "id": "E06",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Бронды растамадыңыздар, келгенде үстел жоқ еді."
+      },
+      {
+        "id": "E07",
+        "gold": "Neutral",
+        "predicted": "Negative",
+        "text": "Кеше сағат жетіде кіріп, екі кофе іштік."
+      },
+      {
+        "id": "E08",
+        "gold": "Mixed",
+        "predicted": "Neutral",
+        "text": "Қызмет жылы шырайлы, бірақ тағам тұзсыз болды."
+      },
+      {
+        "id": "E17",
+        "gold": "Mixed",
+        "predicted": "Positive",
+        "text": "Зал таза, қызмет жақсы, ал тағам орташа болды."
+      },
+      {
+        "id": "E29",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Брондаған үстел бос емес болып шықты."
+      },
+      {
+        "id": "E31",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Жеткізу тез болды, бірақ сорпа төгілген."
+      }
+    ]
+  },
+  "category_exact": {
+    "baseline": 0.875,
+    "zero_shot": 0.3125,
+    "few_shot": 0.4375
+  },
+  "priority_accuracy": {
+    "baseline": 0.7188,
+    "zero_shot": 0.375,
+    "few_shot": 0.4688
+  },
+  "zero_shot": {
+    "name": "zero_shot",
+    "accuracy": 0.5,
+    "macro_f1": 0.4189,
+    "report": {
+      "Positive": {
+        "precision": 0.7272727272727273,
+        "recall": 1.0,
+        "f1-score": 0.8421052631578947,
+        "support": 8.0
+      },
+      "Negative": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 14.0
+      },
+      "Neutral": {
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1-score": 0.3333333333333333,
+        "support": 4.0
+      },
+      "Mixed": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 6.0
+      },
+      "micro avg": {
+        "precision": 0.5925925925925926,
+        "recall": 0.5,
+        "f1-score": 0.5423728813559322,
+        "support": 32.0
+      },
+      "macro avg": {
+        "precision": 0.4318181818181818,
+        "recall": 0.4375,
+        "f1-score": 0.418859649122807,
+        "support": 32.0
+      },
+      "weighted avg": {
+        "precision": 0.4630681818181818,
+        "recall": 0.5,
+        "f1-score": 0.47094298245614036,
+        "support": 32.0
+      }
+    },
+    "abstain": 5,
+    "errors": [
+      {
+        "id": "E04",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Бағасы қымбат, бірақ стейк дәмді еді."
+      },
+      {
+        "id": "E06",
+        "gold": "Negative",
+        "predicted": "не уверен",
+        "text": "Бронды растамадыңыздар, келгенде үстел жоқ еді."
+      },
+      {
+        "id": "E07",
+        "gold": "Neutral",
+        "predicted": "не уверен",
+        "text": "Кеше сағат жетіде кіріп, екі кофе іштік."
+      },
+      {
+        "id": "E08",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Қызмет жылы шырайлы, бірақ тағам тұзсыз болды."
+      },
+      {
+        "id": "E13",
+        "gold": "Negative",
+        "predicted": "Positive",
+        "text": "Кофе суық, қызмет баяу, бағасы да жоғары."
+      },
+      {
+        "id": "E15",
+        "gold": "Negative",
+        "predicted": "Positive",
+        "text": "Курьер адресті таппай, сорпаны төгіп алды."
+      },
+      {
+        "id": "E16",
+        "gold": "Neutral",
+        "predicted": "Negative",
+        "text": "Ештеңе ерекше болмады, ас ішіп шықтық."
+      },
+      {
+        "id": "E17",
+        "gold": "Mixed",
+        "predicted": "Neutral",
+        "text": "Зал таза, қызмет жақсы, ал тағам орташа болды."
+      },
+      {
+        "id": "E18",
+        "gold": "Negative",
+        "predicted": "не уверен",
+        "text": "Есепте біз алмаған тағам тұр, ақшаны қайтармады."
+      },
+      {
+        "id": "E20",
+        "gold": "Negative",
+        "predicted": "Positive",
+        "text": "Салат бұзылған сияқты, іш ауырды."
+      },
+      {
+        "id": "E21",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Курьер вежливый, но суп приехал холодным."
+      },
+      {
+        "id": "E26",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Персонал мейірімді, бірақ еден кір."
+      },
+      {
+        "id": "E27",
+        "gold": "Neutral",
+        "predicted": "Negative",
+        "text": "Жұмыстан кейін жарты сағат отырдық."
+      },
+      {
+        "id": "E28",
+        "gold": "Negative",
+        "predicted": "не уверен",
+        "text": "Торт кешегі болып шықты, ақшаны қайтармады."
+      },
+      {
+        "id": "E31",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Жеткізу тез болды, бірақ сорпа төгілген."
+      },
+      {
+        "id": "E32",
+        "gold": "Negative",
+        "predicted": "не уверен",
+        "text": "Қымбат және дәмсіз, енді келмеймін."
+      }
+    ],
+    "parse_fail": 5,
+    "mean_ms": 10793.5
+  },
+  "few_shot": {
+    "name": "few_shot",
+    "accuracy": 0.5,
+    "macro_f1": 0.4236,
+    "report": {
+      "Positive": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1-score": 0.75,
+        "support": 8.0
+      },
+      "Negative": {
+        "precision": 0.6,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.5,
+        "support": 14.0
+      },
+      "Neutral": {
+        "precision": 0.2857142857142857,
+        "recall": 1.0,
+        "f1-score": 0.4444444444444444,
+        "support": 4.0
+      },
+      "Mixed": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 6.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.4089285714285714,
+        "recall": 0.5446428571428572,
+        "f1-score": 0.4236111111111111,
+        "support": 32.0
+      },
+      "weighted avg": {
+        "precision": 0.4857142857142857,
+        "recall": 0.5,
+        "f1-score": 0.4618055555555556,
+        "support": 32.0
+      }
+    },
+    "abstain": 0,
+    "errors": [
+      {
+        "id": "E02",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Даяшы дөрекі сөйледі де, арқасын бұрып кетті."
+      },
+      {
+        "id": "E03",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Жеткізу екі сағатқа кешікті, тамақ суып қалды."
+      },
+      {
+        "id": "E04",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Бағасы қымбат, бірақ стейк дәмді еді."
+      },
+      {
+        "id": "E05",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Үстел майлы және майлық жоқ, отыру жағымсыз болды."
+      },
+      {
+        "id": "E06",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Бронды растамадыңыздар, келгенде үстел жоқ еді."
+      },
+      {
+        "id": "E08",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Қызмет жылы шырайлы, бірақ тағам тұзсыз болды."
+      },
+      {
+        "id": "E15",
+        "gold": "Negative",
+        "predicted": "Positive",
+        "text": "Курьер адресті таппай, сорпаны төгіп алды."
+      },
+      {
+        "id": "E17",
+        "gold": "Mixed",
+        "predicted": "Neutral",
+        "text": "Зал таза, қызмет жақсы, ал тағам орташа болды."
+      },
+      {
+        "id": "E18",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Есепте біз алмаған тағам тұр, ақшаны қайтармады."
+      },
+      {
+        "id": "E19",
+        "gold": "Positive",
+        "predicted": "Neutral",
+        "text": "Бронды басқа күнге оңай ауыстырдық."
+      },
+      {
+        "id": "E20",
+        "gold": "Negative",
+        "predicted": "Positive",
+        "text": "Салат бұзылған сияқты, іш ауырды."
+      },
+      {
+        "id": "E21",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Курьер вежливый, но суп приехал холодным."
+      },
+      {
+        "id": "E22",
+        "gold": "Positive",
+        "predicted": "Neutral",
+        "text": "Зал таза, иісі жағымды."
+      },
+      {
+        "id": "E26",
+        "gold": "Mixed",
+        "predicted": "Negative",
+        "text": "Персонал мейірімді, бірақ еден кір."
+      },
+      {
+        "id": "E31",
+        "gold": "Mixed",
+        "predicted": "Neutral",
+        "text": "Жеткізу тез болды, бірақ сорпа төгілген."
+      },
+      {
+        "id": "E32",
+        "gold": "Negative",
+        "predicted": "Neutral",
+        "text": "Қымбат және дәмсіз, енді келмеймін."
+      }
+    ],
+    "parse_fail": 0,
+    "mean_ms": 9481.9
+  }
+}
