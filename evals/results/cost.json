@@ -1,0 +1,28 @@
+{
+  "tokenizer": "o200k_base",
+  "tiktoken": "0.14.0",
+  "modes": {
+    "zero_shot": {
+      "mean_input_tokens": 223.34,
+      "mean_output_tokens": 71.03,
+      "usd_1000": 0.07612,
+      "usd_10000": 0.761203,
+      "kzt_1000": 35.25,
+      "kzt_10000": 352.51,
+      "per_request_usd": 7.61203125e-05,
+      "break_even_requests": 3051440
+    },
+    "few_shot": {
+      "mean_input_tokens": 434.34,
+      "mean_output_tokens": 54.34,
+      "usd_1000": 0.097758,
+      "usd_10000": 0.977578,
+      "kzt_1000": 45.27,
+      "kzt_10000": 452.71,
+      "per_request_usd": 9.77578125e-05,
+      "break_even_requests": 2376041
+    }
+  },
+  "server_kzt_month": 107564.96,
+  "setup_kzt": 105051.76
+}
