@@ -44,4 +44,4 @@ CI-ға тек pytest қосылды. Жүгірту [48259231027](https://githu
 
 ## Қайта жүгірту
 
-2026-12-09, аудиттен кейін: `tests/test_smoke_api.py` және `tests/test_lab11_api.py` бірге 15 өтті. CI файлы өзгермеді. k6 және Uptime Kuma қайта іске қосылмады.
+2026-12-09, аудиттен кейін: `tests/test_smoke_api.py` және `tests/test_lab11_api.py` бірге 15 өтті. CI файлы өзгермеді. Сол жүгірту [48261481611](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48261481611) жасыл. k6 және Uptime Kuma қайта іске қосылмады.
