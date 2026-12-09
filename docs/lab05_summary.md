@@ -10,15 +10,20 @@
 
 ## Файлдар
 
-| Файл | Не бар |
-| --- | --- |
-| [lab05_wbs.md](lab05_wbs.md) | 11 бөлім, 3 деңгей, 158 сағат |
-| [lab05_wbs_dictionary.md](lab05_wbs_dictionary.md) | 5 пакет |
-| [lab05_release_plan.md](lab05_release_plan.md) | Release 1, 2, 3 |
-| [plan/dependencies.md](plan/dependencies.md) | Mermaid және 3 сыртқы тәуелділік |
-| [lab05_team_topology.md](lab05_team_topology.md) | Stream-aligned, Platform, Enabling |
-| [lab05_raci.md](lab05_raci.md) | 12 жол, әрқайсында бір A |
-| [lab05_capacity.md](lab05_capacity.md) | 76,5 сағат жорамал capacity |
+<details open>
+<summary>docs/</summary>
+
+- [lab05_wbs.md](lab05_wbs.md)
+- [lab05_wbs_dictionary.md](lab05_wbs_dictionary.md)
+- [lab05_release_plan.md](lab05_release_plan.md)
+- plan/
+  - [dependencies.md](plan/dependencies.md)
+- [lab05_team_topology.md](lab05_team_topology.md)
+- [lab05_raci.md](lab05_raci.md)
+- [lab05_capacity.md](lab05_capacity.md)
+- [lab05_summary.md](lab05_summary.md)
+
+</details>
 
 ## Қысқа сан
 

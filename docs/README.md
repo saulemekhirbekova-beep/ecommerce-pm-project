@@ -8,7 +8,7 @@
 | 2 | [lab02_adr_delivery_model.md](lab02_adr_delivery_model.md) |
 | 3 | [lab03_business_case_charter.md](lab03_business_case_charter.md), [finmodel.ods](finmodel.ods) |
 | 4 | [requirements/README.md](requirements/README.md), [lab04_requirements_storymap.md](lab04_requirements_storymap.md) |
-| 5 | [lab05_wbs_releases_raci.md](lab05_wbs_releases_raci.md) |
+| 5 | [ЛЗ 5](#lz-5) |
 | 6 | [lab06_estimation.md](lab06_estimation.md), [lab06_client_slide.md](lab06_client_slide.md), `scripts/cafe_forecast.js` |
 | 7 | [lab07_risks_security_compliance.md](lab07_risks_security_compliance.md) |
 | 8 | [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md) |
@@ -19,6 +19,25 @@
 | 13 | [lab13_pm_assistant.md](lab13_pm_assistant.md) |
 | 14 | [lab14_portfolio.md](lab14_portfolio.md), [lab14_dashboard.html](lab14_dashboard.html) |
 | 15 | [lab15_defense.md](lab15_defense.md), [lab15_lessons.md](lab15_lessons.md) |
+
+<a id="lz-5"></a>
+
+<details>
+<summary>ЛЗ 5</summary>
+
+docs/
+
+- [lab05_wbs.md](lab05_wbs.md)
+- [lab05_wbs_dictionary.md](lab05_wbs_dictionary.md)
+- [lab05_release_plan.md](lab05_release_plan.md)
+- plan/
+  - [dependencies.md](plan/dependencies.md)
+- [lab05_team_topology.md](lab05_team_topology.md)
+- [lab05_raci.md](lab05_raci.md)
+- [lab05_capacity.md](lab05_capacity.md)
+- [lab05_summary.md](lab05_summary.md)
+
+</details>
 
 Есеп күні: 2026-12-08. 12-аптаның өлшемі 2026-11-25. Іске қосу: `кофейня` қалтасында `node server.js`, содан кейін `http://localhost:8080`.
 

@@ -4,7 +4,22 @@
 
 15 аптаның құжаттары: [docs/README.md](docs/README.md).
 
-ЛЗ 5: [docs/lab05_summary.md](docs/lab05_summary.md). Бұрынғы қысқа жазба [docs/lab05_wbs_releases_raci.md](docs/lab05_wbs_releases_raci.md) өз орнында.
+<details>
+<summary>ЛЗ 5</summary>
+
+docs/
+
+- [lab05_wbs.md](docs/lab05_wbs.md)
+- [lab05_wbs_dictionary.md](docs/lab05_wbs_dictionary.md)
+- [lab05_release_plan.md](docs/lab05_release_plan.md)
+- plan/
+  - [dependencies.md](docs/plan/dependencies.md)
+- [lab05_team_topology.md](docs/lab05_team_topology.md)
+- [lab05_raci.md](docs/lab05_raci.md)
+- [lab05_capacity.md](docs/lab05_capacity.md)
+- [lab05_summary.md](docs/lab05_summary.md)
+
+</details>
 
 Іске қосу:
 

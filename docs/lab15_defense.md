@@ -20,7 +20,7 @@
 | Жарғы және бизнес-кейс | docs/lab03_business_case_charter.md |
 | ADR, кемінде 3 | docs/lab02_adr_delivery_model.md, docs/ai/ADR-002-ai-function.md |
 | Мүдделі тарап, story map, NFR | docs/lab04_requirements_storymap.md |
-| WBS, релиз, RACI | docs/lab05_wbs_releases_raci.md |
+| WBS, релиз, RACI | docs/lab05_summary.md |
 | Monte Carlo | docs/lab06_estimation.md, scripts/cafe_forecast.js |
 | RAID | docs/lab07_risks_security_compliance.md |
 | SoW, SLA, бюджет | docs/lab08_sow_sla_budget.md |

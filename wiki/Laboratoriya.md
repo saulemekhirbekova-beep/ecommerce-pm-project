@@ -8,7 +8,7 @@
 | 2 | Гибридті жеткізу, ADR-001, ADR-002, ADR-003 | [lab02](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab02_adr_delivery_model.md) |
 | 3 | Төрт нұсқа, 3 жылдық TCO, жорамал ROI, жарғы, finmodel.ods | [lab03](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab03_business_case_charter.md) |
 | 4 | Мүдделі тарап, story map, backlog, NFR-1…NFR-5 | [lab04](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab04_requirements_storymap.md) |
-| 5 | WBS 3-деңгей, 5 пакет, R1–R3, RACI, WIP 2 | [lab05](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_wbs_releases_raci.md) |
+| 5 | WBS 3-деңгей, 5 пакет, R1–R3, RACI, WIP 2 | [ЛЗ 5](#lz-5) |
 | 6 | Оқулық қатардан болжам. P50 9, P95 10. Бұл өлшенген жылдамдық емес | [lab06](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab06_estimation.md) |
 | 7 | 20 тәуекел, RAID, қауіп моделі, сәйкестік | [lab07](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab07_risks_security_compliance.md) |
 | 8 | SoW, оқулық SLO, төленген шот 0 | [lab08](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab08_sow_sla_budget.md) |
@@ -19,3 +19,22 @@
 | 13 | Апталық есеп скрипті. Модель мәтіні есеп ретінде алынбады | [lab13](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab13_pm_assistant.md) |
 | 14 | 10 бастама, WSJF, сары статус, 4 апта сырғудың 3 нұсқасы | [lab14](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab14_portfolio.md) |
 | 15 | Қорғау жоспары, 5 сабақ, түйіндеме | [lab15](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab15_defense.md) |
+
+<a id="lz-5"></a>
+
+<details>
+<summary>ЛЗ 5</summary>
+
+docs/
+
+- [lab05_wbs.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_wbs.md)
+- [lab05_wbs_dictionary.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_wbs_dictionary.md)
+- [lab05_release_plan.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_release_plan.md)
+- plan/
+  - [dependencies.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/plan/dependencies.md)
+- [lab05_team_topology.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_team_topology.md)
+- [lab05_raci.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_raci.md)
+- [lab05_capacity.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_capacity.md)
+- [lab05_summary.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_summary.md)
+
+</details>
