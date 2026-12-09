@@ -90,6 +90,18 @@ docs/lab09/
 
 </details>
 
+<details>
+<summary>ЛЗ 11</summary>
+
+- [docs/lab11/README.md](docs/lab11/README.md)
+- [tests/test_lab11_api.py](tests/test_lab11_api.py)
+- [tests/load/static_page.js](tests/load/static_page.js)
+- [tests/e2e/guest-menu.spec.js](tests/e2e/guest-menu.spec.js)
+
+Ескі қысқа жазба: [docs/lab11_qa_uat_operations.md](docs/lab11_qa_uat_operations.md).
+
+</details>
+
 Іске қосу:
 
 ```

@@ -14,7 +14,7 @@
 | 8 | SoW, SLO 99%, SLA 98%, жоспар 65 549,04 теңге, төленген шот 0 | [lab08](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab08/README.md) |
 | 9 | Екі симуляциялық спринт. Review тар орны. Нақты GitHub cycle time жоқ | [lab09](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab09/README.md) |
 | 10 | CI кеңейтілді. Deploy жоқ, DORA төрт метрикасы өлшенбеді | [lab10](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab10/README.md) |
-| 11 | UAT 10 қатар, кінәсіз postmortem, runbook | [lab11](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab11_qa_uat_operations.md) |
+| 11 | Қабылдау жоспары, оқу оқиғасы, runbook | [lab11](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab11/README.md), [ескі жазба](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab11_qa_uat_operations.md) |
 | 12 | 32 эталон, жергілікті Qwen, құн салыстыруы, ADR-002 | [ai](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/ai/README.md) |
 | 13 | Апталық есеп скрипті. Модель мәтіні есеп ретінде алынбады | [lab13](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab13_pm_assistant.md) |
 | 14 | 10 бастама, WSJF, сары статус, 4 апта сырғудың 3 нұсқасы | [lab14](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab14_portfolio.md) |

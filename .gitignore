@@ -1,3 +1,4 @@
+node_modules/
 scripts/node_modules/
 scripts/models/*.gguf
 кофейня/node_modules/
@@ -5,3 +6,5 @@ scripts/models/*.gguf
 __pycache__/
 *.pyc
 dist/
+test-results/
+playwright-report/
