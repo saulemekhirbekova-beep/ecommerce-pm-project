@@ -11,7 +11,7 @@
 | 5 | [ЛЗ 5](#lz-5) |
 | 6 | [lab06_estimation.md](lab06_estimation.md), [lab06_client_slide.md](lab06_client_slide.md), `scripts/cafe_forecast.js` |
 | 7 | [lab07_risks_security_compliance.md](lab07_risks_security_compliance.md), [security/lab07_summary.md](security/lab07_summary.md) |
-| 8 | [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md) |
+| 8 | [lab08/README.md](lab08/README.md), [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md) |
 | 9 | [lab09_sprints_flow_metrics.md](lab09_sprints_flow_metrics.md) |
 | 10 | [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md) |
 | 11 | [lab11_qa_uat_operations.md](lab11_qa_uat_operations.md) |
@@ -61,6 +61,27 @@ security/
 - [sbom.cdx.json](security/sbom.cdx.json)
 - [lab07_summary.md](security/lab07_summary.md)
 - [README.md](security/README.md) — ЛЗ 7 дәлелдері және скриншоттар
+
+</details>
+
+<a id="lz-8"></a>
+
+<details>
+<summary>ЛЗ 8</summary>
+
+lab08/
+
+- [README.md](lab08/README.md)
+- [sow.md](lab08/sow.md)
+- [sla_slo.md](lab08/sla_slo.md)
+- [error_budget.md](lab08/error_budget.md)
+- [annual_budget.md](lab08/annual_budget.md)
+- [unit_economics.md](lab08/unit_economics.md)
+- [deployment_comparison.md](lab08/deployment_comparison.md)
+- [coffee_shop_budget.xlsx](lab08/coffee_shop_budget.xlsx)
+- [milestone_1_defense.md](lab08/milestone_1_defense.md)
+
+Ескі қысқа жазба: [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md).
 
 </details>
 
