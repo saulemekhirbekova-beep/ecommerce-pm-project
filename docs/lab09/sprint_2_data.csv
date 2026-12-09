@@ -1,0 +1,7 @@
+task_id,issue_id,task_name,sprint,data_source,github_state,github_note,ready_date,in_progress_date,review_date,done_date,simulated_status,days_backlog,days_ready,days_in_progress,days_review,days_done,cycle_time_days
+S2-01,30,Менеджер ұсынылған жауапты өзі жібереді,2,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-23,2026-11-23,2026-11-24,2026-11-25,Done,0,0,1,1,3,2
+S2-02,39,Қонақ бронды 11 цифрлы телефонмен жасайды,2,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-23,2026-11-23,2026-11-25,2026-11-26,Done,0,0,2,1,2,3
+S2-03,26,Тапсырыс бетті жаңартқанда сақталады,2,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-23,2026-11-26,2026-11-27,2026-11-27,Done,0,3,1,0,1,1
+S2-04,27,Асүй күйі қайта ашқанда сол қалпында,2,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-23,2026-11-27,,,In Progress,0,4,1,0,0,
+S2-05,28,Төлем тек жеткізілген тапсырысқа жазылады,2,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-27,2026-11-27,,,In Progress,4,0,1,0,0,
+S2-06,25,Қонақ бөлімі қызметкер құпия сөзін сұрамайды,2,SIMULATED,CLOSED,"SIMULATED. GitHub Projects күй ауысу күнін бермейді. Issue 2026-12-08 жабық, бұл күн cycle time емес.",2026-11-24,,,,Ready,1,4,0,0,0,

@@ -12,7 +12,7 @@
 | 6 | [lab06_estimation.md](lab06_estimation.md), [lab06_client_slide.md](lab06_client_slide.md), `scripts/cafe_forecast.js` |
 | 7 | [lab07_risks_security_compliance.md](lab07_risks_security_compliance.md), [security/lab07_summary.md](security/lab07_summary.md) |
 | 8 | [lab08/README.md](lab08/README.md), [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md) |
-| 9 | [lab09_sprints_flow_metrics.md](lab09_sprints_flow_metrics.md) |
+| 9 | [lab09/README.md](lab09/README.md), [lab09_sprints_flow_metrics.md](lab09_sprints_flow_metrics.md) |
 | 10 | [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md) |
 | 11 | [lab11_qa_uat_operations.md](lab11_qa_uat_operations.md) |
 | 12 | [ai/README.md](ai/README.md) |
@@ -61,6 +61,37 @@ security/
 - [sbom.cdx.json](security/sbom.cdx.json)
 - [lab07_summary.md](security/lab07_summary.md)
 - [README.md](security/README.md) — ЛЗ 7 дәлелдері және скриншоттар
+
+</details>
+
+<a id="lz-9"></a>
+
+<details>
+<summary>ЛЗ 9</summary>
+
+lab09/
+
+- [README.md](lab09/README.md)
+- [board_workflow.md](lab09/board_workflow.md)
+- [dor_dod.md](lab09/dor_dod.md)
+- [wip_limits.md](lab09/wip_limits.md)
+- [sprint_1_plan.md](lab09/sprint_1_plan.md)
+- [sprint_1_results.md](lab09/sprint_1_results.md)
+- [sprint_1_data.csv](lab09/sprint_1_data.csv)
+- [sprint_1_metrics.md](lab09/sprint_1_metrics.md)
+- [sprint_1_cfd.png](lab09/sprint_1_cfd.png)
+- [retrospective.md](lab09/retrospective.md)
+- [sprint_2_plan.md](lab09/sprint_2_plan.md)
+- [sprint_2_results.md](lab09/sprint_2_results.md)
+- [sprint_2_data.csv](lab09/sprint_2_data.csv)
+- [sprint_2_metrics.md](lab09/sprint_2_metrics.md)
+- [sprint_2_cfd.png](lab09/sprint_2_cfd.png)
+- [sprint_comparison.md](lab09/sprint_comparison.md)
+- [lab09_final_report.md](lab09/lab09_final_report.md)
+- [calculate_metrics.py](lab09/calculate_metrics.py)
+- [sprint_metrics.xlsx](lab09/sprint_metrics.xlsx)
+
+Ескі қысқа жазба: [lab09_sprints_flow_metrics.md](lab09_sprints_flow_metrics.md). Онда cycle time өлшенбеген.
 
 </details>
 
