@@ -12,6 +12,8 @@
 
 Кезеңдер: checkout, Python 3.11, бұрынғы құжат және қаржы тексеруі, Monte Carlo, ескі DORA проксиі, pytest, Node 22, `node --check`, `node tests/run-all.js --skip-ai`, 9 модульдің файлдық қамтуы, `npm audit`, Gitleaks 8.24.2, статикалық build, artifact, `scripts/dora.py`.
 
+Actions нұсқасы: `checkout@v7`, `setup-python@v7`, `setup-node@v7`, `upload-artifact@v7`. Олардың `action.yml` файлы `node24` деп белгіленген. Бұрынғы v4/v5 Node.js 20 ескертуін беретін. Жаңа жүгіріс осы өзгерістен кейін тексеріледі.
+
 ESLint қосылмады. Жобада eslint баптауы жоқ, бар код стиль үшін өзгертілмеді. Lint — синтаксис.
 
 Жолдық coverage өлшенбеді. Тест кодты `vm` ішінде орындайды, c8 оны көрмейді. Шектеу 50% файлдық қамтуға қойылды. 9 модульдің 9-ы бар, нәтиже 100%.
@@ -31,13 +33,15 @@ ESLint қосылмады. Жобада eslint баптауы жоқ, бар к�
 
 Git тарихын Gitleaks оқи алмады: `finmodel.ods` blob қатесі. Сондықтан CI жұмыс ағашын қарайды. Тарихтағы құпия осы жүгірісте расталмады. ЛЗ 7-де Gitleaks құпия таппаған.
 
-Бірінші Actions жүгірісі қызыл болды: Gitleaks өз файлын репозиторий ішінен оқыды. Құрал `/tmp` ішіне көшірілді. Екінші жүгіріс жасыл: https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48254069616. Артефакт: `coffee-shop-static`, 89088 байт.
+PR #49 қосылған: https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/pull/49. Ол жабық. Жаңа PR ашылмады, `main` қайта қосылмады. Кейінгі түзету `feature/lab10-cicd-dora` тармағында қалады.
+
+Жасыл жүгіріс, Actions v4/v5: https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48254388754. Ұзақтығы шамамен 27 секунд. Артефакт: `coffee-shop-static`, 89088 байт. Бірінші жүгіріс Gitleaks өз файлын оқып қызыл болған. v7 жүгірісі осы есептен кейінгі Actions сілтемесімен тексеріледі. Ол әлі жоқ кезде жасыл деп жазылмайды.
 
 ## DORA
 
 Deploy — стендке шығару. CI success deploy емес.
 
-Төрт метрика `NOT AVAILABLE`. Деңгей анықталмаған. Тақта сұр бағанда «Дерек жеткіліксіз» деп көрсетеді, 0 емес.
+Төрт метрика `NOT AVAILABLE`. Деңгей анықталмаған. Streamlit тақтасы баған салмайды және 0 жазбайды. Мәтін: «Дерек жеткіліксіз». API жазбаларының графигі commit, PR және workflow санын көрсетеді. Deployment жиілігі ол графикте жоқ.
 
 ## Жақсарту
 

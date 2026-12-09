@@ -1,0 +1,628 @@
+{
+  "source": "github_api",
+  "simulated": false,
+  "commits": [
+    {
+      "sha": "ef1ded6d5835e6000e352c19fdc860ed78b49645",
+      "date": "2026-12-09T07:45:01Z",
+      "message": "Merge pull request #49 from saulemekhirbekova-beep/feature/lab10-cicd-dora"
+    },
+    {
+      "sha": "9a522c1e8024a2d4e6c153d3bf32974840d89e90",
+      "date": "2026-12-09T07:43:08Z",
+      "message": "Record the successful lab 10 CI run."
+    },
+    {
+      "sha": "9b2cf8b8787fa2dd36d4afb4f77bd2fb1cedd6f8",
+      "date": "2026-12-09T07:40:55Z",
+      "message": "Keep the Gitleaks binary out of the repository scan."
+    },
+    {
+      "sha": "32b929e1d98411d1f2d135431e8ac05c1b3db73b",
+      "date": "2026-12-09T07:38:35Z",
+      "message": "Add the lab 10 CI checks and a DORA report based on the GitHub API."
+    },
+    {
+      "sha": "eb5bdbcd1a98abb1d2c5fd6e110590c6f4d16e3f",
+      "date": "2026-12-09T07:20:02Z",
+      "message": "Merge pull request #48 from saulemekhirbekova-beep/feature/lab09-two-sprints"
+    },
+    {
+      "sha": "c05b25abe5220a4b9ef52b879b2ed4e75e8813e2",
+      "date": "2026-12-09T07:19:53Z",
+      "message": "Show where each lab 9 check is done in the coffee shop screens."
+    },
+    {
+      "sha": "b869ef0931ecbc26a1707099968365ec2e10da19",
+      "date": "2026-12-09T07:14:27Z",
+      "message": "Merge pull request #47 from saulemekhirbekova-beep/feature/lab09-two-sprints"
+    },
+    {
+      "sha": "fb350b4d9df13c78cfeb73d1d4a75130405e8933",
+      "date": "2026-12-09T07:14:06Z",
+      "message": "Add the lab 9 simulated sprint flow, metrics, and CFD charts."
+    },
+    {
+      "sha": "26cbd5e816c4e44fe5de8c9997e946ef3709e811",
+      "date": "2026-12-09T06:55:06Z",
+      "message": "Merge pull request #46 from saulemekhirbekova-beep/feature/lab08-sow-sla-budget"
+    },
+    {
+      "sha": "1f165c2aebf9cfced7c46a7a2234d82bcdfb720e",
+      "date": "2026-12-09T06:50:32Z",
+      "message": "Add the lab 8 statement of work, SLA, and operating budget."
+    },
+    {
+      "sha": "51495083e12b6da3f1c67442ad55b8e7eaa38d85",
+      "date": "2026-12-09T06:31:24Z",
+      "message": "Add the lab 7 Threat Dragon diagram and evidence screenshots."
+    },
+    {
+      "sha": "2a2515946e106aa1b149afd8e62ebc3bb7d664b8",
+      "date": "2026-12-09T05:53:56Z",
+      "message": "Add the lab 7 risk register, threat model, and compliance checklist."
+    },
+    {
+      "sha": "ce0ff951f9f600a58cce838fec7f0243cd79ebed",
+      "date": "2026-12-09T05:24:11Z",
+      "message": "Add the lab 6 Monte Carlo forecast for the remaining 12 stories."
+    },
+    {
+      "sha": "7c1e7f1601a132682f2ce2299b85c32d68a77549",
+      "date": "2026-12-09T04:50:55Z",
+      "message": "Mark every lab 5 test result with the number 5."
+    },
+    {
+      "sha": "b758413a7d6e39edc29745c208b6d8fd897ea5f9",
+      "date": "2026-12-09T04:48:10Z",
+      "message": "Add the lab 5 test folder with results, plan, and cases."
+    },
+    {
+      "sha": "5955d5f33d90713172a52b025a5513c2b7840d24",
+      "date": "2026-12-09T04:26:35Z",
+      "message": "Write the lab 5 summary with the 204-hour plan and 258-hour capacity."
+    },
+    {
+      "sha": "b0ff37bd3e08643a2fa1a46ed5216b0a23917c84",
+      "date": "2026-12-09T04:25:33Z",
+      "message": "Write the lab 5 capacity calculation for the four-person planning model."
+    },
+    {
+      "sha": "46c641fbdb2d223f12ed80f9bedcc48bbcb5bc7a",
+      "date": "2026-12-09T04:24:20Z",
+      "message": "Write the lab 5 RACI matrix with one accountable role per row."
+    },
+    {
+      "sha": "d0048c6e4285053da7e94652773c95fcf6359f87",
+      "date": "2026-12-09T04:23:22Z",
+      "message": "Write the lab 5 team topology with three team types."
+    },
+    {
+      "sha": "d2139d9f8af84aea133deab55f2446e8bbdaae63",
+      "date": "2026-12-09T04:22:12Z",
+      "message": "Expand the lab 5 dependency map and keep the Mermaid diagram."
+    },
+    {
+      "sha": "6a45b1c1e155b36a3bc58fc6793a23c9418cc5c2",
+      "date": "2026-12-09T04:20:48Z",
+      "message": "Expand the lab 5 release plan across the three semester increments."
+    },
+    {
+      "sha": "60bfb96da017d8093cfaf99bf9601d02dcdd75ff",
+      "date": "2026-12-09T04:19:24Z",
+      "message": "Expand the lab 5 WBS dictionary for the five coffee shop packages."
+    },
+    {
+      "sha": "f200c11e50de14c61984055f70c9d68254a7320a",
+      "date": "2026-12-09T04:16:54Z",
+      "message": "Replace the lab 5 WBS with the 204-hour coffee shop structure."
+    },
+    {
+      "sha": "538ef4cd977231fb61443d2270deb942596ef17a",
+      "date": "2026-12-09T04:02:48Z",
+      "message": "Open the lab 5 file list in the requested order."
+    },
+    {
+      "sha": "744e91724ad031bcdbc5b60a20de8061c3ab0f77",
+      "date": "2026-12-09T03:58:20Z",
+      "message": "Add the lab 5 WBS, release, and capacity package."
+    },
+    {
+      "sha": "d661bd3e9d00575e813c7e9bb19beb364a812c49",
+      "date": "2026-12-08T20:31:41Z",
+      "message": "Translate visible Russian labels and finish the lab 4 Kazakh package."
+    },
+    {
+      "sha": "f055c9533e79c72335ed8d9c5cb096f830546b93",
+      "date": "2026-12-08T20:12:40Z",
+      "message": "Add the lab 4 story map, backlog, and NFR package."
+    },
+    {
+      "sha": "8169dffc6800d117ebb908ac612589d4f18f36a1",
+      "date": "2026-12-08T19:38:43Z",
+      "message": "Remove the empty Word page and show the case in the folder."
+    },
+    {
+      "sha": "8be9ecae929a2a89b70fdd0b43ff04bb1886fab4",
+      "date": "2026-12-08T19:37:25Z",
+      "message": "Open the lab 3 pages as text GitHub can show."
+    },
+    {
+      "sha": "6c5f20794144ac423fe61d00ac76361e47d4e2e1",
+      "date": "2026-12-08T19:28:34Z",
+      "message": "Show the lab 3 case as Markdown so GitHub renders it."
+    },
+    {
+      "sha": "3daf896e157bf24595dfee07b1f4ff57575cb257",
+      "date": "2026-12-08T19:21:12Z",
+      "message": "Add the lab 3 business case, charter, model, and defense slides."
+    },
+    {
+      "sha": "8210fad57d150d20a8026f9159f1800401d7e1ee",
+      "date": "2026-12-08T19:12:51Z",
+      "message": "Add the three-year coffee shop financial model for lab 3."
+    },
+    {
+      "sha": "397da33c17cd1d7ffb3bbf441a6da9cc6996b571",
+      "date": "2026-12-08T18:21:14Z",
+      "message": "Add the restaurant wiki pages and a workflow for the forecast."
+    },
+    {
+      "sha": "9699880bdcb29b8639af0f7001d265a87ff09c5b",
+      "date": "2026-12-08T18:00:33Z",
+      "message": "Delete the remaining online store files."
+    },
+    {
+      "sha": "cdb990dfd3de3651a2bcd8c5cf2d9bcf2e931d42",
+      "date": "2026-12-08T17:44:51Z",
+      "message": "Remove the online store and keep only the coffee shop project."
+    },
+    {
+      "sha": "5bbc494f4745e119e613d28ed3eb441dea25f546",
+      "date": "2026-12-08T17:35:43Z",
+      "message": "Rewrite all 15 weeks around the coffee shop and fill the wiki pages."
+    },
+    {
+      "sha": "fd3387e46fd08cfae124df7ec2612e13bd51fbcd",
+      "date": "2026-11-25T12:30:49Z",
+      "message": "Add the measured week 12 AI review lab with six documents."
+    },
+    {
+      "sha": "e856e3715950166bfbfa41804cb54737e2fd0dbe",
+      "date": "2026-11-25T09:53:09Z",
+      "message": "Add Lab 12 coffee-shop AI plan with a measured local eval."
+    },
+    {
+      "sha": "c3d4669a10f3e4f1c8a3900da93a67086edb6530",
+      "date": "2026-11-13T15:53:23Z",
+      "message": "Add Lab 11 artifacts for anon project"
+    },
+    {
+      "sha": "6fa1ed0c4c8ea29606d58e613d144119763b9735",
+      "date": "2026-11-13T15:24:40Z",
+      "message": "Add labs 1-10"
+    },
+    {
+      "sha": "4a75c21ac35538fbe6aadace441612ac8a446cb1",
+      "date": "2026-11-13T12:36:12Z",
+      "message": "feat: add ecommerce project files"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 49,
+      "state": "closed",
+      "merged_at": "2026-12-09T07:45:02Z",
+      "created_at": "2026-12-09T07:38:51Z",
+      "title": "ЛЗ 10. CI және DORA"
+    },
+    {
+      "number": 48,
+      "state": "closed",
+      "merged_at": "2026-12-09T07:20:02Z",
+      "created_at": "2026-12-09T07:19:59Z",
+      "title": "ЛЗ 9. DoR және DoD жұмыс орнын көрсетеді"
+    },
+    {
+      "number": 47,
+      "state": "closed",
+      "merged_at": "2026-12-09T07:14:28Z",
+      "created_at": "2026-12-09T07:14:25Z",
+      "title": "ЛЗ 9. Екі симуляциялық спринт және ағын метрикасы"
+    },
+    {
+      "number": 46,
+      "state": "closed",
+      "merged_at": "2026-12-09T06:55:07Z",
+      "created_at": "2026-12-09T06:50:49Z",
+      "title": "ЛЗ 8. SoW, SLA және 12 айлық бюджет"
+    },
+    {
+      "number": 1,
+      "state": "closed",
+      "merged_at": null,
+      "created_at": "2026-12-02T12:23:34Z",
+      "title": "ЗС 13. PM көмекшісі кофейня жобасында"
+    }
+  ],
+  "workflow_runs": [
+    {
+      "id": 48254646905,
+      "name": "CI",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T07:45:04Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48254646905"
+    },
+    {
+      "id": 48254388754,
+      "name": "CI",
+      "conclusion": "success",
+      "head_branch": "feature/lab10-cicd-dora",
+      "created_at": "2026-12-09T07:43:17Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48254388754"
+    },
+    {
+      "id": 48254069616,
+      "name": "CI",
+      "conclusion": "success",
+      "head_branch": "feature/lab10-cicd-dora",
+      "created_at": "2026-12-09T07:41:03Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48254069616"
+    },
+    {
+      "id": 48253764373,
+      "name": "CI",
+      "conclusion": "failure",
+      "head_branch": "feature/lab10-cicd-dora",
+      "created_at": "2026-12-09T07:38:54Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48253764373"
+    },
+    {
+      "id": 48251110935,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T07:20:05Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48251110935"
+    },
+    {
+      "id": 48251105941,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "feature/lab09-two-sprints",
+      "created_at": "2026-12-09T07:20:03Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48251105941"
+    },
+    {
+      "id": 48251096967,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "feature/lab09-two-sprints",
+      "created_at": "2026-12-09T07:19:59Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48251096967"
+    },
+    {
+      "id": 48250321151,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T07:14:30Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48250321151"
+    },
+    {
+      "id": 48250316469,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "feature/lab09-two-sprints",
+      "created_at": "2026-12-09T07:14:28Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48250316469"
+    },
+    {
+      "id": 48250277576,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "feature/lab09-two-sprints",
+      "created_at": "2026-12-09T07:14:12Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48250277576"
+    },
+    {
+      "id": 48247585882,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T06:55:10Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48247585882"
+    },
+    {
+      "id": 48246997973,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "feature/lab08-sow-sla-budget",
+      "created_at": "2026-12-09T06:50:52Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48246997973"
+    },
+    {
+      "id": 48246990210,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "feature/lab08-sow-sla-budget",
+      "created_at": "2026-12-09T06:50:48Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48246990210"
+    },
+    {
+      "id": 48244431547,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T06:31:36Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48244431547"
+    },
+    {
+      "id": 48240025077,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "feature/zs13-pm-ai-assistant",
+      "created_at": "2026-12-09T05:58:06Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48240025077"
+    },
+    {
+      "id": 48239525596,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T05:54:02Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48239525596"
+    },
+    {
+      "id": 48235751385,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T05:24:17Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48235751385"
+    },
+    {
+      "id": 48231556610,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:51:01Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48231556610"
+    },
+    {
+      "id": 48231222274,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:48:16Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48231222274"
+    },
+    {
+      "id": 48228516319,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:26:40Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48228516319"
+    },
+    {
+      "id": 48228388107,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:25:38Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48228388107"
+    },
+    {
+      "id": 48228235251,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:24:25Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48228235251"
+    },
+    {
+      "id": 48228112479,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:23:27Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48228112479"
+    },
+    {
+      "id": 48227964278,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:22:17Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48227964278"
+    },
+    {
+      "id": 48227787423,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:20:53Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48227787423"
+    },
+    {
+      "id": 48227597793,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:19:28Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48227597793"
+    },
+    {
+      "id": 48227284421,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:16:59Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48227284421"
+    },
+    {
+      "id": 48225499496,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T04:03:12Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48225499496"
+    },
+    {
+      "id": 48224895779,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-09T03:58:28Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48224895779"
+    },
+    {
+      "id": 48154800466,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T20:31:47Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48154800466"
+    },
+    {
+      "id": 48151117389,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T20:12:49Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48151117389"
+    },
+    {
+      "id": 48144511839,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T19:38:49Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48144511839"
+    },
+    {
+      "id": 48144305432,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T19:37:45Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48144305432"
+    },
+    {
+      "id": 48142489387,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T19:28:41Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48142489387"
+    },
+    {
+      "id": 48141051861,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T19:21:17Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48141051861"
+    },
+    {
+      "id": 48139393737,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T19:12:57Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48139393737"
+    },
+    {
+      "id": 48129227292,
+      "name": "PM status facts",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T18:21:33Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48129227292"
+    },
+    {
+      "id": 48129227080,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T18:21:33Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48129227080"
+    },
+    {
+      "id": 48125059456,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T18:00:39Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48125059456"
+    },
+    {
+      "id": 48121982611,
+      "name": "kofeinya-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T17:44:56Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48121982611"
+    },
+    {
+      "id": 48120208400,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-12-08T17:35:57Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48120208400"
+    },
+    {
+      "id": 46880632774,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "feature/zs13-pm-ai-assistant",
+      "created_at": "2026-12-02T12:23:38Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/46880632774"
+    },
+    {
+      "id": 46880545172,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "feature/zs13-pm-ai-assistant",
+      "created_at": "2026-12-02T12:23:06Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/46880545172"
+    },
+    {
+      "id": 45614488967,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-11-25T12:30:58Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/45614488967"
+    },
+    {
+      "id": 45589732666,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-11-25T09:53:42Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/45589732666"
+    },
+    {
+      "id": 43457160568,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-11-13T15:53:39Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/43457160568"
+    },
+    {
+      "id": 43452556345,
+      "name": "dressco-ci",
+      "conclusion": "success",
+      "head_branch": "main",
+      "created_at": "2026-11-13T15:26:01Z",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/43452556345"
+    }
+  ],
+  "deployments": [],
+  "deployment_statuses": []
+}

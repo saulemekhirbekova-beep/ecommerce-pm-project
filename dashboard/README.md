@@ -1,14 +1,15 @@
 # DORA тақтасы
 
+Репозиторийде `coffee-shop/` қалтасы жоқ. Тақта осы `dashboard/` қалтасында.
+
 Іске қосу, репозиторий түбінен:
 
 ```
+pip install -r dashboard/requirements.txt
 python scripts/dora.py
-python dashboard/app.py
+streamlit run dashboard/app.py
 ```
 
-Екінші команда `dashboard/output/index.html` және `dashboard/output/dora_dashboard.png` жасайды. HTML файлын браузерде ашыңыз.
+Бет қазақ тілінде. Төрт метриканың мәні дерек жоқ кезде «Дерек жеткіліксіз». Ол баған да, нөл де емес.
 
-`GH_TOKEN` болса, скрипт соны оқиды. Токен файлға жазылмайды. Токенсіз де ашық репозиторийді оқуға болады. Шектеуге тірелсе, GitHub → Settings → Developer settings → Fine-grained token, тек осы репозиторийді оқу. Содан кейін Actions secret атауы `GH_TOKEN` емес: workflow ішіндегі `secrets.GITHUB_TOKEN` дайын токен, оны қолмен қою керек емес.
-
-Deployment жоқ кезде төрт метриканың мәні `Дерек жеткіліксіз`. Ол 0 емес.
+`GH_TOKEN` тек орта айнымалысы. Кодқа жазылмайды. Actions ішінде дайын `secrets.GITHUB_TOKEN` қолданылады.

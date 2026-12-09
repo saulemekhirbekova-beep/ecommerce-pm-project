@@ -1,0 +1,94 @@
+kind,id,when,state,name
+commit,ef1ded6,2026-12-09T07:45:01Z,,Merge pull request #49 from saulemekhirbekova-beep/feature/lab10-cicd-dora
+commit,9a522c1,2026-12-09T07:43:08Z,,Record the successful lab 10 CI run.
+commit,9b2cf8b,2026-12-09T07:40:55Z,,Keep the Gitleaks binary out of the repository scan.
+commit,32b929e,2026-12-09T07:38:35Z,,Add the lab 10 CI checks and a DORA report based on the GitHub API.
+commit,eb5bdbc,2026-12-09T07:20:02Z,,Merge pull request #48 from saulemekhirbekova-beep/feature/lab09-two-sprints
+commit,c05b25a,2026-12-09T07:19:53Z,,Show where each lab 9 check is done in the coffee shop screens.
+commit,b869ef0,2026-12-09T07:14:27Z,,Merge pull request #47 from saulemekhirbekova-beep/feature/lab09-two-sprints
+commit,fb350b4,2026-12-09T07:14:06Z,,"Add the lab 9 simulated sprint flow, metrics, and CFD charts."
+commit,26cbd5e,2026-12-09T06:55:06Z,,Merge pull request #46 from saulemekhirbekova-beep/feature/lab08-sow-sla-budget
+commit,1f165c2,2026-12-09T06:50:32Z,,"Add the lab 8 statement of work, SLA, and operating budget."
+commit,5149508,2026-12-09T06:31:24Z,,Add the lab 7 Threat Dragon diagram and evidence screenshots.
+commit,2a25159,2026-12-09T05:53:56Z,,"Add the lab 7 risk register, threat model, and compliance checklist."
+commit,ce0ff95,2026-12-09T05:24:11Z,,Add the lab 6 Monte Carlo forecast for the remaining 12 stories.
+commit,7c1e7f1,2026-12-09T04:50:55Z,,Mark every lab 5 test result with the number 5.
+commit,b758413,2026-12-09T04:48:10Z,,"Add the lab 5 test folder with results, plan, and cases."
+commit,5955d5f,2026-12-09T04:26:35Z,,Write the lab 5 summary with the 204-hour plan and 258-hour capacity.
+commit,b0ff37b,2026-12-09T04:25:33Z,,Write the lab 5 capacity calculation for the four-person planning model.
+commit,46c641f,2026-12-09T04:24:20Z,,Write the lab 5 RACI matrix with one accountable role per row.
+commit,d0048c6,2026-12-09T04:23:22Z,,Write the lab 5 team topology with three team types.
+commit,d2139d9,2026-12-09T04:22:12Z,,Expand the lab 5 dependency map and keep the Mermaid diagram.
+commit,6a45b1c,2026-12-09T04:20:48Z,,Expand the lab 5 release plan across the three semester increments.
+commit,60bfb96,2026-12-09T04:19:24Z,,Expand the lab 5 WBS dictionary for the five coffee shop packages.
+commit,f200c11,2026-12-09T04:16:54Z,,Replace the lab 5 WBS with the 204-hour coffee shop structure.
+commit,538ef4c,2026-12-09T04:02:48Z,,Open the lab 5 file list in the requested order.
+commit,744e917,2026-12-09T03:58:20Z,,"Add the lab 5 WBS, release, and capacity package."
+commit,d661bd3,2026-12-08T20:31:41Z,,Translate visible Russian labels and finish the lab 4 Kazakh package.
+commit,f055c95,2026-12-08T20:12:40Z,,"Add the lab 4 story map, backlog, and NFR package."
+commit,8169dff,2026-12-08T19:38:43Z,,Remove the empty Word page and show the case in the folder.
+commit,8be9eca,2026-12-08T19:37:25Z,,Open the lab 3 pages as text GitHub can show.
+commit,6c5f207,2026-12-08T19:28:34Z,,Show the lab 3 case as Markdown so GitHub renders it.
+commit,3daf896,2026-12-08T19:21:12Z,,"Add the lab 3 business case, charter, model, and defense slides."
+commit,8210fad,2026-12-08T19:12:51Z,,Add the three-year coffee shop financial model for lab 3.
+commit,397da33,2026-12-08T18:21:14Z,,Add the restaurant wiki pages and a workflow for the forecast.
+commit,9699880,2026-12-08T18:00:33Z,,Delete the remaining online store files.
+commit,cdb990d,2026-12-08T17:44:51Z,,Remove the online store and keep only the coffee shop project.
+commit,5bbc494,2026-12-08T17:35:43Z,,Rewrite all 15 weeks around the coffee shop and fill the wiki pages.
+commit,fd3387e,2026-11-25T12:30:49Z,,Add the measured week 12 AI review lab with six documents.
+commit,e856e37,2026-11-25T09:53:09Z,,Add Lab 12 coffee-shop AI plan with a measured local eval.
+commit,c3d4669,2026-11-13T15:53:23Z,,Add Lab 11 artifacts for anon project
+commit,6fa1ed0,2026-11-13T15:24:40Z,,Add labs 1-10
+commit,4a75c21,2026-11-13T12:36:12Z,,feat: add ecommerce project files
+pull_request,49,2026-12-09T07:38:51Z,closed,ЛЗ 10. CI және DORA
+pull_request,48,2026-12-09T07:19:59Z,closed,ЛЗ 9. DoR және DoD жұмыс орнын көрсетеді
+pull_request,47,2026-12-09T07:14:25Z,closed,ЛЗ 9. Екі симуляциялық спринт және ағын метрикасы
+pull_request,46,2026-12-09T06:50:49Z,closed,"ЛЗ 8. SoW, SLA және 12 айлық бюджет"
+pull_request,1,2026-12-02T12:23:34Z,closed,ЗС 13. PM көмекшісі кофейня жобасында
+workflow_run,48254646905,2026-12-09T07:45:04Z,success,CI
+workflow_run,48254388754,2026-12-09T07:43:17Z,success,CI
+workflow_run,48254069616,2026-12-09T07:41:03Z,success,CI
+workflow_run,48253764373,2026-12-09T07:38:54Z,failure,CI
+workflow_run,48251110935,2026-12-09T07:20:05Z,success,kofeinya-ci
+workflow_run,48251105941,2026-12-09T07:20:03Z,success,kofeinya-ci
+workflow_run,48251096967,2026-12-09T07:19:59Z,success,kofeinya-ci
+workflow_run,48250321151,2026-12-09T07:14:30Z,success,kofeinya-ci
+workflow_run,48250316469,2026-12-09T07:14:28Z,success,kofeinya-ci
+workflow_run,48250277576,2026-12-09T07:14:12Z,success,kofeinya-ci
+workflow_run,48247585882,2026-12-09T06:55:10Z,success,kofeinya-ci
+workflow_run,48246997973,2026-12-09T06:50:52Z,success,kofeinya-ci
+workflow_run,48246990210,2026-12-09T06:50:48Z,success,kofeinya-ci
+workflow_run,48244431547,2026-12-09T06:31:36Z,success,kofeinya-ci
+workflow_run,48240025077,2026-12-09T05:58:06Z,success,dressco-ci
+workflow_run,48239525596,2026-12-09T05:54:02Z,success,kofeinya-ci
+workflow_run,48235751385,2026-12-09T05:24:17Z,success,kofeinya-ci
+workflow_run,48231556610,2026-12-09T04:51:01Z,success,kofeinya-ci
+workflow_run,48231222274,2026-12-09T04:48:16Z,success,kofeinya-ci
+workflow_run,48228516319,2026-12-09T04:26:40Z,success,kofeinya-ci
+workflow_run,48228388107,2026-12-09T04:25:38Z,success,kofeinya-ci
+workflow_run,48228235251,2026-12-09T04:24:25Z,success,kofeinya-ci
+workflow_run,48228112479,2026-12-09T04:23:27Z,success,kofeinya-ci
+workflow_run,48227964278,2026-12-09T04:22:17Z,success,kofeinya-ci
+workflow_run,48227787423,2026-12-09T04:20:53Z,success,kofeinya-ci
+workflow_run,48227597793,2026-12-09T04:19:28Z,success,kofeinya-ci
+workflow_run,48227284421,2026-12-09T04:16:59Z,success,kofeinya-ci
+workflow_run,48225499496,2026-12-09T04:03:12Z,success,kofeinya-ci
+workflow_run,48224895779,2026-12-09T03:58:28Z,success,kofeinya-ci
+workflow_run,48154800466,2026-12-08T20:31:47Z,success,kofeinya-ci
+workflow_run,48151117389,2026-12-08T20:12:49Z,success,kofeinya-ci
+workflow_run,48144511839,2026-12-08T19:38:49Z,success,kofeinya-ci
+workflow_run,48144305432,2026-12-08T19:37:45Z,success,kofeinya-ci
+workflow_run,48142489387,2026-12-08T19:28:41Z,success,kofeinya-ci
+workflow_run,48141051861,2026-12-08T19:21:17Z,success,kofeinya-ci
+workflow_run,48139393737,2026-12-08T19:12:57Z,success,kofeinya-ci
+workflow_run,48129227292,2026-12-08T18:21:33Z,success,PM status facts
+workflow_run,48129227080,2026-12-08T18:21:33Z,success,kofeinya-ci
+workflow_run,48125059456,2026-12-08T18:00:39Z,success,kofeinya-ci
+workflow_run,48121982611,2026-12-08T17:44:56Z,success,kofeinya-ci
+workflow_run,48120208400,2026-12-08T17:35:57Z,success,dressco-ci
+workflow_run,46880632774,2026-12-02T12:23:38Z,success,dressco-ci
+workflow_run,46880545172,2026-12-02T12:23:06Z,success,dressco-ci
+workflow_run,45614488967,2026-11-25T12:30:58Z,success,dressco-ci
+workflow_run,45589732666,2026-11-25T09:53:42Z,success,dressco-ci
+workflow_run,43457160568,2026-11-13T15:53:39Z,success,dressco-ci
+workflow_run,43452556345,2026-11-13T15:26:01Z,success,dressco-ci

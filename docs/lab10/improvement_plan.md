@@ -4,7 +4,9 @@
 
 ## 1. Pull Request ашылғанда CI
 
-Қазіргі жағдай: `.github/workflows/ci.yml` бұрын әр push-та іске қосылатын. Енді `main` push және Pull Request.
+Күй: орындалды. Бұл жоспар емес.
+
+Қазіргі мәселе: `.github/workflows/ci.yml` бұрын әр push-та іске қосылатын. Енді `main` push және Pull Request.
 
 Не өзгерді: сол файлда lint, `node tests/run-all.js --skip-ai`, файлдық coverage, `npm audit`, Gitleaks, статикалық build және artifact бар.
 
@@ -16,7 +18,9 @@
 
 ## 2. Сәтті CI-дан кейін автоматты deploy
 
-Қазіргі жағдай: GitHub Deployments саны 0. Pages қосылмаған. Ақылы сервер қосылмайды. `localhost` deploy емес.
+Күй: жоспар. Кодқа енгізілмеді.
+
+Қазіргі мәселе: GitHub Deployments саны 0. Pages қосылмаған. Ақылы сервер қосылмайды. `localhost` deploy емес.
 
 Не істелмеді: автоматты Pages workflow қосылмады. Ол қосылса, `main` әр push-та қызыл deploy болуы мүмкін, ал кофейняның AI жолы Pages-те жұмыс істемейді. Сервер `node server.js`.
 

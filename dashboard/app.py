@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""DORA тақтасы. Дерек жоқ ұяшықты 0 қылмайды."""
+"""DORA тақтасы, қазақ тілінде. Дерек жоқ метрикаға баған салмайды."""
 
 from __future__ import annotations
 
@@ -8,13 +8,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "lab10" / "data" / "github_api.json"
-OUT = Path(__file__).resolve().parent / "output"
 
-LABELS = {
+TITLES = {
     "deployment_frequency": "Deployment Frequency",
     "lead_time_for_changes": "Lead Time for Changes",
     "change_failure_rate": "Change Failure Rate",
-    "time_to_restore": "Time to Restore",
+    "time_to_restore": "Time to Restore Service",
+}
+KAZAKH = {
+    "deployment_frequency": "Орналастыру жиілігі",
+    "lead_time_for_changes": "Өзгерістің ортаға жету уақыты",
+    "change_failure_rate": "Сәтсіз өзгеріс үлесі",
+    "time_to_restore": "Қалпына келтіру уақыты",
 }
 
 
@@ -24,65 +29,62 @@ def load() -> dict:
     return json.loads(DATA.read_text(encoding="utf-8"))
 
 
-def panel_text(metric: dict) -> str:
+def shown_value(metric: dict) -> str:
     if metric.get("status") != "MEASURED" or metric.get("value") is None:
         return "Дерек жеткіліксіз"
     return str(metric["value"])
 
 
-def main() -> int:
-    import matplotlib
+def render(report: dict) -> None:
+    import streamlit as st
 
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    matplotlib.rcParams["font.family"] = "Segoe UI"
-    report = load()
-    OUT.mkdir(parents=True, exist_ok=True)
-    keys = list(LABELS)
-    texts = [panel_text(report["metrics"][key]) for key in keys]
-    measured = [1 if text != "Дерек жеткіліксіз" else 0 for text in texts]
-    fig, ax = plt.subplots(figsize=(9, 4.8))
-    colors = ["#59a14f" if flag else "#b0b0b0" for flag in measured]
-    ax.bar(range(len(keys)), [flag if flag else 0.15 for flag in measured], color=colors)
-    ax.set_xticks(range(len(keys)))
-    ax.set_xticklabels([LABELS[key] for key in keys], rotation=15, ha="right")
-    ax.set_ylim(0, 1.4)
-    ax.set_ylabel("1 = өлшенді")
-    ax.set_title("DORA. Сұр баған — дерек жеткіліксіз, 0 емес")
-    for index, text in enumerate(texts):
-        ax.text(index, 0.2 if measured[index] == 0 else 1.05, text, ha="center", va="bottom", fontsize=8)
-    fig.tight_layout()
-    png = OUT / "dora_dashboard.png"
-    fig.savefig(png, dpi=140)
-    plt.close(fig)
-    rows = []
-    for key in keys:
+    st.set_page_config(page_title="DORA", layout="wide")
+    st.title("DORA тақтасы")
+    st.write(f"Дерек көзі: GitHub API, `{report['repo']}`.")
+    st.write(f"Алынған уақыт: {report['fetched_at']}. Auth: {report['auth']}.")
+    st.write(f"Өлшеу кезеңі: {report.get('period', 'көрсетілмеген')}.")
+    st.write("Деңгей: анықталмаған. Төрт метриканың өлшенген саны жоқ.")
+    columns = st.columns(4)
+    for column, key in zip(columns, TITLES):
         metric = report["metrics"][key]
-        rows.append(
-            f"<tr><td>{LABELS[key]}</td><td>{panel_text(metric)}</td>"
-            f"<td>{metric.get('status')}</td><td>{metric.get('reason', '')}</td></tr>"
-        )
+        with column:
+            st.subheader(KAZAKH[key])
+            st.caption(TITLES[key])
+            st.metric(label="Нәтиже", value=shown_value(metric))
+            st.write(metric.get("status", ""))
+            st.write(metric.get("reason", ""))
     counts = report["counts"]
-    html = f"""<!DOCTYPE html>
-<html lang="kk">
-<head><meta charset="utf-8"><title>DORA</title></head>
-<body>
-<h1>DORA тақтасы</h1>
-<p>Дереккөз: GitHub API, {report['repo']}. Алынған: {report['fetched_at']}. Auth: {report['auth']}.</p>
-<p>Бұл өлшеу өндірістік deploy емес. Deployment саны: {counts['deployments']}.</p>
-<table border="1" cellpadding="6">
-<tr><th>Метрика</th><th>Мәні</th><th>Күй</th><th>Себеп</th></tr>
-{''.join(rows)}
-</table>
-<img src="dora_dashboard.png" alt="DORA">
-</body>
-</html>
-"""
-    (OUT / "index.html").write_text(html, encoding="utf-8")
-    print(f"DASHBOARD OK {png}")
+    st.header("GitHub API жазбалары")
+    st.write("Бұл DORA жиілігі емес. Төмендегі сандар API тізімінің ұзындығы.")
+    left, right = st.columns(2)
+    labels = ["Commit", "Pull Request", "Workflow run"]
+    values = [counts["commits"], counts["pull_requests"], counts["workflow_runs"]]
+    with left:
+        import matplotlib.pyplot as plt
+
+        fig, ax = plt.subplots()
+        ax.bar(labels, values, color="#4c78a8")
+        ax.set_ylabel("Жазба саны")
+        ax.set_title("Өлшенген API жазбалары")
+        st.pyplot(fig)
+    with right:
+        st.write(f"Deployment жазбасы: {counts['deployments']}.")
+        st.write(f"Deployment status жазбасы: {counts['deployment_statuses']}.")
+        st.info("Deployment тізімі бос. Орналастыру жиілігін 0 деп көрсетпеймін.")
+
+
+def main() -> int:
+    report = load()
+    import sys
+
+    if "--check" in sys.argv:
+        for key in TITLES:
+            metric = report["metrics"][key]
+            print(f"{TITLES[key]}: {shown_value(metric)}")
+        return 0
+    render(report)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

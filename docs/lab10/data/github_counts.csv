@@ -1,6 +1,6 @@
 name,value,source
-commits,37,github_api
-pull_requests,4,github_api
-workflow_runs,43,github_api
+commits,41,github_api
+pull_requests,5,github_api
+workflow_runs,47,github_api
 deployments,0,github_api
 deployment_statuses,0,github_api

@@ -2,12 +2,12 @@
   "source": "github_api",
   "simulated": false,
   "repo": "saulemekhirbekova-beep/ecommerce-pm-project",
-  "fetched_at": "2026-12-09T07:36:30.814289+00:00",
+  "fetched_at": "2026-12-09T07:57:06.774270+00:00",
   "auth": "GH_TOKEN",
   "counts": {
-    "commits": 37,
-    "pull_requests": 4,
-    "workflow_runs": 43,
+    "commits": 41,
+    "pull_requests": 5,
+    "workflow_runs": 47,
     "deployments": 0,
     "deployment_statuses": 0
   },
@@ -32,5 +32,6 @@
       "value": null,
       "reason": "Инцидент журналында нақты оқиға жоқ. API бұл уақытты бермейді."
     }
-  }
+  },
+  "period": "GitHub API қайтарған беттер. Жеке күн терезесі жоқ, себебі deploy жазбасы жоқ."
 }

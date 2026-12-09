@@ -37,6 +37,8 @@ def request(url: str, token: str) -> tuple[dict | list, dict]:
     except urllib.error.HTTPError as error:
         body = error.read().decode("utf-8", errors="replace")
         raise SystemExit(f"GitHub API {error.code} {url} {body[:240]}") from error
+    except urllib.error.URLError as error:
+        raise SystemExit(f"GitHub API желі қатесі: {error.reason}") from error
 
 
 def paginate(path: str, token: str) -> list:
@@ -70,12 +72,27 @@ def metric_unavailable(reason: str) -> dict:
     return {"status": "NOT AVAILABLE", "value": None, "reason": reason}
 
 
+def restore_metric(root: Path) -> dict:
+    path = root / "docs" / "lab10" / "incident_log.csv"
+    if not path.exists():
+        return metric_unavailable("Инцидент журналы жоқ.")
+    with path.open(encoding="utf-8") as handle:
+        rows = [row for row in csv.DictReader(handle) if any((value or "").strip() for value in row.values())]
+    real = [row for row in rows if (row.get("Статус") or "").strip().lower() not in {"", "example", "мысал"}]
+    if not real:
+        return metric_unavailable("Инцидент журналында нақты оқиға жоқ. API бұл уақытты бермейді.")
+    return {"status": "MEASURED", "value": None, "reason": "Журналда жол бар, бірақ қалпына келтіру уақытының өлшем бірлігі тексерілмеді."}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="docs/lab10/data")
     args = parser.parse_args()
     out = Path(args.out)
+    if not out.is_absolute():
+        out = Path(__file__).resolve().parents[1] / out
     out.mkdir(parents=True, exist_ok=True)
+    root = Path(__file__).resolve().parents[1]
     token = os.environ.get("GH_TOKEN", "").strip()
     commits = paginate(f"/repos/{REPO}/commits", token)
     pulls = paginate(f"/repos/{REPO}/pulls?state=all", token)
@@ -113,12 +130,49 @@ def main() -> int:
                 "status": "MEASURED",
                 "value": round(len(failed) / len(statuses), 4),
             },
-            "time_to_restore": metric_unavailable(
-                "Инцидент журналында нақты оқиға жоқ. API бұл уақытты бермейді."
-            ),
+            "time_to_restore": restore_metric(root),
         },
+        "period": "GitHub API қайтарған беттер. Жеке күн терезесі жоқ, себебі deploy жазбасы жоқ.",
+    }
+    raw = {
+        "source": "github_api",
+        "simulated": False,
+        "commits": [
+            {"sha": row["sha"], "date": row["commit"]["committer"]["date"], "message": row["commit"]["message"].split("\n", 1)[0]}
+            for row in commits
+        ],
+        "pull_requests": [
+            {"number": row["number"], "state": row["state"], "merged_at": row.get("merged_at"), "created_at": row.get("created_at"), "title": row.get("title")}
+            for row in pulls
+        ],
+        "workflow_runs": [
+            {"id": row["id"], "name": row["name"], "conclusion": row.get("conclusion"), "head_branch": row.get("head_branch"), "created_at": row.get("created_at"), "html_url": row.get("html_url")}
+            for row in runs
+        ],
+        "deployments": [
+            {"id": row.get("id"), "environment": row.get("environment"), "created_at": row.get("created_at"), "sha": row.get("sha")}
+            for row in deployments
+        ],
+        "deployment_statuses": [
+            {"id": row.get("id"), "state": row.get("state"), "environment": row.get("environment"), "created_at": row.get("created_at")}
+            for row in statuses
+        ],
     }
     (out / "github_api.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "github_raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+    with (out / "github_raw.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["kind", "id", "when", "state", "name"])
+        for row in raw["commits"]:
+            writer.writerow(["commit", row["sha"][:7], row["date"], "", row["message"]])
+        for row in raw["pull_requests"]:
+            writer.writerow(["pull_request", row["number"], row["created_at"], row["state"], row["title"]])
+        for row in raw["workflow_runs"]:
+            writer.writerow(["workflow_run", row["id"], row["created_at"], row["conclusion"], row["name"]])
+        for row in raw["deployments"]:
+            writer.writerow(["deployment", row["id"], row["created_at"], row["environment"], row["sha"]])
+        for row in raw["deployment_statuses"]:
+            writer.writerow(["deployment_status", row["id"], row["created_at"], row["state"], row["environment"]])
     with (out / "github_counts.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["name", "value", "source"])
