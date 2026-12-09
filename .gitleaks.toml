@@ -1,0 +1,15 @@
+title = "coffee shop allowlist"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Тәуелділік, бума және оқу тест сөзі. Нақты кілт емес."
+paths = [
+  '''(?:^|/)node_modules(?:/|$)''',
+  '''(?:^|/)dist(?:/|$)''',
+  '''__pycache__''',
+]
+regexes = [
+  '''cashier123''',
+]

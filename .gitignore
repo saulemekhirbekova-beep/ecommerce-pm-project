@@ -4,3 +4,4 @@ scripts/models/*.gguf
 кофейня/ai-config.local.json
 __pycache__/
 *.pyc
+dist/
