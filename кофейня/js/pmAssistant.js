@@ -20,7 +20,7 @@ const pmAssistant = {
             <div class="content-section pm-page">
                 <div class="pm-head">
                     <h2>PM AI Assistant</h2>
-                    <button class="btn btn-secondary" onclick="pmAssistant.load()">Жаңарту</button>
+                    <button class="btn btn-secondary" onclick="pmAssistant.load()">Refresh GitHub</button>
                 </div>
                 <div id="pmBody"><p>GitHub деректері жиналып жатыр...</p></div>
             </div>
@@ -50,19 +50,21 @@ const pmAssistant = {
         const offline = data.connection && data.connection.status !== "connected";
         const show = (value, note) => offline ? "Дерек қолжетімсіз" : (note || this.metric(value));
         const connection = data.connection || {};
+        const reason = connection.error_message || connection.apiError || "";
+        const connected = connection.connected === true || connection.status === "connected";
         const paths = (connection.paths || []).map((item) => `${item.path}: ${item.exists ? "бар" : "жоқ"}`).join("; ");
         return `
             <section>
                 <h3>GitHub Connection</h3>
                 <div class="pm-metrics">
-                    ${this.card("Connection", "Күй", connection.status || "Ақпарат жеткіліксіз")}
+                    ${this.card("Connection", "Күй", connected ? "connected" : (reason || connection.status || "Ақпарат жеткіліксіз"))}
                     ${this.card("Repository", "Репозиторий", connection.repository)}
                     ${this.card("Owner", "Иесі", connection.owner)}
                     ${this.card("Branch", "Тармақ", connection.branch)}
-                    ${this.card("Last Sync", "Соңғы синхрон", connection.lastSync)}
-                    ${this.card("Access", "Қолжетімділік", connection.access)}
+                    ${this.card("Last Sync", "Соңғы синхрон", connection.last_sync || connection.lastSync)}
+                    ${this.card("Access", "Қолжетімділік", connection.access_status || connection.access)}
                 </div>
-                <p class="pm-note">API Error: ${this.escape(connection.apiError || "жоқ")}. Жолдар: ${this.escape(paths || "тексерілмеді")}. coffee-shop жолы жоқ болса, бұл репозиторийдің жоқтығы емес.</p>
+                <p class="pm-note">HTTP ${this.escape(connection.http_status ?? connection.httpStatus ?? "—")}. API Error: ${this.escape(reason || "жоқ")}. Token: ${connection.token_present || connection.tokenPresent ? "бар" : "жоқ"}. Жолдар: ${this.escape(paths || "тексерілмеді")}.</p>
             </section>
             <section>
                 <h3>Dashboard</h3>
@@ -108,7 +110,7 @@ const pmAssistant = {
             <section>
                 <h3>Sprint Management</h3>
                 <div class="pm-sprints">
-                    ${(data.sprints || []).map((sprint) => this.sprintCard(sprint)).join("")}
+                    ${(data.sprints || []).map((sprint) => this.sprintCard(sprint, connected ? "" : reason)).join("")}
                 </div>
             </section>
             <section>
@@ -200,7 +202,10 @@ const pmAssistant = {
         return `<article class="pm-card"><span>${this.escape(title)}</span><b>${this.metric(value)}</b><small>${this.escape(local)}</small></article>`;
     },
 
-    sprintCard(sprint) {
+    sprintCard(sprint, blockedReason) {
+        if (blockedReason) {
+            return `<article class="pm-sprint"><h4>${this.escape(sprint.name)}</h4><p>Дерек қолжетімсіз. ${this.escape(blockedReason)}</p></article>`;
+        }
         return `
             <article class="pm-sprint">
                 <h4>${this.escape(sprint.name)}</h4>

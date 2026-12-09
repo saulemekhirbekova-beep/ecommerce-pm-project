@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from github_api import GitHubError, collect
+from github_api import GitHubError, collect, github_commits, github_health, github_issues, github_overview, github_pulls
 from ollama_client import ask, extract_json, health
 from report_generator import REPORTS, generate
 from risk_analyzer import analyze
@@ -110,6 +110,16 @@ def main():
         emit({"ok": state.get("ok", False), **state}, 0 if state.get("ok") else 1)
     if command == "snapshot":
         emit(snapshot())
+    if command == "github-health":
+        emit(github_health())
+    if command == "github-issues":
+        emit(github_issues())
+    if command == "github-pulls":
+        emit(github_pulls())
+    if command == "github-commits":
+        emit(github_commits())
+    if command == "github-overview":
+        emit(github_overview())
     if command == "report":
         sprint = "all"
         if "--sprint" in sys.argv:
@@ -126,7 +136,7 @@ def main():
         except json.JSONDecodeError:
             emit({"ok": False, "error": "Сұраныс JSON емес"}, 1)
         chat(payload)
-    emit({"ok": False, "error": "Белгісіз команда. Қолданыңыз: health, snapshot, report, chat."}, 1)
+    emit({"ok": False, "error": "Белгісіз команда. Қолданыңыз: health, snapshot, report, chat, github-health, github-issues, github-pulls, github-commits, github-overview."}, 1)
 
 
 if __name__ == "__main__":

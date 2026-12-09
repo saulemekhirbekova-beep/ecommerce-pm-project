@@ -1,5 +1,8 @@
+import http.client
 import json
 import os
+import re
+import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -12,10 +15,11 @@ LOCAL_CONFIG_PATH = ROOT / "pm-config.local.json"
 
 
 class GitHubError(Exception):
-    def __init__(self, status, message):
+    def __init__(self, status, message, kind="http"):
         super().__init__(message)
         self.status = status
         self.message = message
+        self.kind = kind
 
 
 def load_config():
@@ -70,6 +74,78 @@ def iso(value):
     return value.astimezone(timezone.utc).isoformat()
 
 
+def redact(text):
+    cleaned = str(text or "")
+    cleaned = re.sub(r"(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)[A-Za-z0-9_]+", "[redacted]", cleaned)
+    cleaned = re.sub(r"(?i)(authorization|token|password)\s*[:=]\s*\S+", r"\1=[redacted]", cleaned)
+    return cleaned[:240]
+
+
+def load_env_files():
+    for path in (ROOT / ".env", ROOT.parent / ".env"):
+        if not path.exists():
+            continue
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key in ("GH_TOKEN", "GITHUB_TOKEN") and value and not os.environ.get(key):
+                os.environ[key] = value
+
+
+def _git_credential_token():
+    try:
+        proc = subprocess.run(
+            ["git", "credential", "fill"],
+            input="protocol=https\nhost=github.com\n\n",
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    for line in (proc.stdout or "").splitlines():
+        if line.startswith("password="):
+            return line.split("=", 1)[1].strip()
+    return ""
+
+
+def resolve_token():
+    load_env_files()
+    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    if token:
+        return token, "env"
+    token = _git_credential_token()
+    if token:
+        return token, "git-credential"
+    return "", "missing"
+
+
+def classify_status(status, detail, remaining, token_present):
+    low = redact(detail).lower()
+    if status == 401:
+        return "token-invalid", "HTTP 401. Token жарамсыз немесе Authorization қабылданбады."
+    if status == 403 and ("rate limit" in low or str(remaining) == "0"):
+        if token_present:
+            return "rate-limit", "HTTP 403. API rate limit. Token бар, бірақ сағаттық шек бітті."
+        return "rate-limit", "HTTP 403. API rate limit. Токен жоқ, анонимді шек бітті."
+    if status == 403:
+        if token_present:
+            return "forbidden", "HTTP 403. Token бар, бірақ репозиторийге рұқсат жоқ."
+        return "forbidden", "HTTP 403. Рұқсат жоқ. Token жоқ."
+    if status == 404:
+        if token_present:
+            return "not-found", "HTTP 404. Ресурс табылмады немесе token бұл репозиторийді көрмейді. Тек 404 бойынша репозиторий жоқ деп кесілмеді."
+        return "not-found-no-token", "HTTP 404. Токен жоқ. Репозиторий жоқ болуы мүмкін немесе жеке репозиторийге рұқсат жоқ."
+    if status == 0:
+        return "network", "Network қатесі. GitHub API-ге қосылу мүмкін болмады."
+    return "http-error", f"HTTP {status}. {redact(detail)}".strip()
+
+
 def _request(url, token):
     headers = {
         "Accept": "application/vnd.github+json",
@@ -79,25 +155,20 @@ def _request(url, token):
     if token:
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-            return payload, response.headers.get("Link", "")
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", errors="replace")[:240]
-        if error.code == 401:
-            message = "GitHub token қабылданбады."
-        elif error.code == 403:
-            message = "GitHub рұқсат бермеді немесе сұраныс шегі бітті."
-        elif error.code == 404:
-            message = "Сұралған GitHub ресурсы табылмады немесе бұл токенге көрінбейді."
-        else:
-            message = f"GitHub HTTP {error.code}."
-        if detail and "token" not in detail.lower():
-            message = f"{message} {detail}"
-        raise GitHubError(error.code, message) from None
-    except urllib.error.URLError:
-        raise GitHubError(0, "GitHub API-ге қосылу мүмкін болмады.") from None
+    last_network = None
+    for _attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+                return payload, response.headers.get("Link", "")
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", errors="replace")
+            remaining = error.headers.get("X-RateLimit-Remaining") if error.headers else None
+            kind, message = classify_status(error.code, detail, remaining, bool(token))
+            raise GitHubError(error.code, message, kind) from None
+        except (urllib.error.URLError, http.client.IncompleteRead, TimeoutError, ConnectionError) as error:
+            last_network = error
+    raise GitHubError(0, "Network қатесі. GitHub API-ге қосылу мүмкін болмады.", "network") from last_network
 
 
 def _paginate(url, token, limit_pages):
@@ -286,7 +357,7 @@ def collect():
             "missing": ["repository", "issues", "milestones", "sprint periods"],
         }
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    token, token_source = resolve_token()
     github = config.get("github") or {}
     base = github.get("apiBase") or "https://api.github.com"
     limits = config.get("limits") or {}
@@ -294,14 +365,12 @@ def collect():
     try:
         repository, _ = _request(root, token)
     except GitHubError as error:
-        access = "token-rejected" if error.status == 401 else "forbidden" if error.status == 403 else "not-found-or-no-access" if error.status == 404 else "unavailable"
-        note = error.message
-        if error.status == 404 and not token:
-            note = "404. Токен жоқ. Репозиторий жеке болуы мүмкін немесе owner/repo қате."
-        elif error.status == 404:
-            note = "404 токенмен де келді. Owner, repo атауы немесе token құқығы сәйкес емес."
-        return _unavailable(config, warnings, owner, repo, access, note)
+        return _unavailable(config, warnings, owner, repo, error.kind, error.message, error.status, bool(token), token_source)
     branch = github.get("branch") or repository.get("default_branch") or "main"
+    try:
+        _request(f"{root}/branches/{urllib.parse.quote(branch)}", token)
+    except GitHubError as error:
+        return _unavailable(config, warnings, owner, repo, error.kind, error.message, error.status, bool(token), token_source)
     paths = []
     for folder in ["coffee-shop", "кофейня"]:
         quoted_path = "/".join(urllib.parse.quote(part) for part in folder.split("/"))
@@ -310,12 +379,16 @@ def collect():
             paths.append({"path": folder, "exists": True, "status": 200})
         except GitHubError as error:
             paths.append({"path": folder, "exists": False, "status": error.status})
-    issues, issues_truncated = _paginate(f"{root}/issues?state=all&per_page=100", token, int(limits.get("maxIssuePages") or 5))
-    real_issues = [issue for issue in issues if "pull_request" not in issue]
-    pulls, pulls_truncated = _paginate(f"{root}/pulls?state=all&per_page=100", token, int(limits.get("maxPullPages") or 3))
-    commits, _ = _paginate(f"{root}/commits?per_page={int(limits.get('maxCommits') or 30)}", token, 1)
-    labels, _ = _paginate(f"{root}/labels?per_page=100", token, 1)
-    milestones, _ = _paginate(f"{root}/milestones?state=all&per_page=100", token, 1)
+    try:
+        issues, issues_truncated = _paginate(f"{root}/issues?state=all&per_page=100", token, int(limits.get("maxIssuePages") or 5))
+        real_issues = [issue for issue in issues if "pull_request" not in issue]
+        pulls, pulls_truncated = _paginate(f"{root}/pulls?state=all&per_page=100", token, int(limits.get("maxPullPages") or 3))
+        commit_page = 100
+        commits, commits_truncated = _paginate(f"{root}/commits?per_page={commit_page}", token, 1)
+        labels, _ = _paginate(f"{root}/labels?per_page=100", token, 1)
+        milestones, _ = _paginate(f"{root}/milestones?state=all&per_page=100", token, 1)
+    except GitHubError as error:
+        return _unavailable(config, warnings, owner, repo, error.kind, error.message, error.status, bool(token), token_source)
     sprints = build_sprints(config, real_issues, milestones)
     if issues_truncated or pulls_truncated:
         warnings.append("GitHub тізімі бет шегіне жетті. Көрсетілген сан тек алынған бөлік.")
@@ -364,16 +437,18 @@ def collect():
         "message": None,
         "warnings": warnings,
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
-        "connection": {
-            "status": "connected",
-            "repository": repository.get("full_name"),
-            "owner": owner,
-            "branch": branch,
-            "lastSync": datetime.now(timezone.utc).isoformat(),
-            "apiError": None,
-            "access": "private-authorized" if repository.get("private") else "public",
-            "paths": paths,
-        },
+        "connection": _connection(
+            True,
+            repository.get("full_name"),
+            owner,
+            branch,
+            "private-authorized" if repository.get("private") else "public",
+            None,
+            200,
+            bool(token),
+            token_source,
+            paths,
+        ),
         "repository": {
             "name": repository.get("name"),
             "fullName": repository.get("full_name"),
@@ -419,7 +494,7 @@ def collect():
         },
         "commits": {
             "fetched": len(commits),
-            "truncated": len(commits) >= int(limits.get("maxCommits") or 30),
+            "truncated": commits_truncated,
             "items": [{
                 "sha": (commit.get("sha") or "")[:7],
                 "date": (((commit.get("commit") or {}).get("author") or {}).get("date")),
@@ -445,23 +520,48 @@ def _empty_metrics():
     }
 
 
-def _unavailable(config, warnings, owner, repo, access, note):
+def _connection(connected, repository, owner, branch, access, error, http_status, token_present, token_source, paths):
+    synced = datetime.now(timezone.utc).isoformat() if connected else None
+    return {
+        "connected": connected,
+        "status": "connected" if connected else "unavailable",
+        "repository": repository,
+        "owner": owner,
+        "branch": branch,
+        "last_sync": synced,
+        "lastSync": synced,
+        "access_status": access,
+        "access": access,
+        "error_message": error,
+        "apiError": error,
+        "http_status": http_status,
+        "httpStatus": http_status,
+        "token_present": token_present,
+        "tokenPresent": token_present,
+        "token_source": token_source,
+        "paths": paths or [],
+    }
+
+
+def _unavailable(config, warnings, owner, repo, access, note, http_status=None, token_present=False, token_source="missing"):
     return {
         "ok": True,
         "configured": True,
         "message": "Дерек қолжетімсіз",
         "warnings": warnings,
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
-        "connection": {
-            "status": "unavailable",
-            "repository": f"{owner}/{repo}",
-            "owner": owner,
-            "branch": (config.get("github") or {}).get("branch") or "main",
-            "lastSync": None,
-            "apiError": note,
-            "access": access,
-            "paths": [],
-        },
+        "connection": _connection(
+            False,
+            f"{owner}/{repo}",
+            owner,
+            (config.get("github") or {}).get("branch") or "main",
+            access,
+            note,
+            http_status,
+            token_present,
+            token_source,
+            [],
+        ),
         "repository": None,
         "issues": [],
         "issuesTruncated": False,
@@ -473,4 +573,167 @@ def _unavailable(config, warnings, owner, repo, access, note):
         "labels": [],
         "labelNotes": {},
         "missing": ["repository"],
+    }
+
+
+def _targets():
+    config = load_config()
+    github = config.get("github") or {}
+    owner = github.get("owner") or ""
+    repo = github.get("repo") or ""
+    branch = github.get("branch") or "main"
+    base = github.get("apiBase") or "https://api.github.com"
+    token, source = resolve_token()
+    root = ""
+    if owner and repo:
+        root = f"{base.rstrip('/')}/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(repo)}"
+    return config, owner, repo, branch, token, source, root
+
+
+def _error_payload(error, owner, repo, branch, token, source):
+    return {
+        "ok": False,
+        "connected": False,
+        "repository": repo,
+        "owner": owner,
+        "branch": branch,
+        "last_sync": None,
+        "access_status": error.kind,
+        "error_message": error.message,
+        "http_status": error.status,
+        "token_present": bool(token),
+        "token_source": source,
+        "count": 0,
+        "items": [],
+    }
+
+
+def github_health():
+    config, owner, repo, branch, token, source, root = _targets()
+    if not root:
+        return {
+            "ok": False,
+            "connected": False,
+            "repository": repo,
+            "owner": owner,
+            "branch": branch,
+            "last_sync": None,
+            "access_status": "not-configured",
+            "error_message": "owner немесе repo бос.",
+            "http_status": None,
+            "token_present": bool(token),
+            "token_source": source,
+        }
+    try:
+        repository, _ = _request(root, token)
+        branch_payload, _ = _request(f"{root}/branches/{urllib.parse.quote(branch)}", token)
+    except GitHubError as error:
+        return _error_payload(error, owner, repo, branch, token, source)
+    private = bool(repository.get("private"))
+    return {
+        "ok": True,
+        "connected": True,
+        "repository": repository.get("name") or repo,
+        "owner": owner,
+        "branch": branch_payload.get("name") or branch,
+        "last_sync": datetime.now(timezone.utc).isoformat(),
+        "access_status": "private-authorized" if private else "public",
+        "error_message": None,
+        "http_status": 200,
+        "token_present": bool(token),
+        "token_source": source,
+    }
+
+
+def github_issues():
+    _, owner, repo, branch, token, source, root = _targets()
+    if not root:
+        return _error_payload(GitHubError(0, "owner немесе repo бос.", "not-configured"), owner, repo, branch, token, source)
+    try:
+        issues, truncated = _paginate(f"{root}/issues?state=all&per_page=100", token, 5)
+    except GitHubError as error:
+        return _error_payload(error, owner, repo, branch, token, source)
+    real = [issue for issue in issues if "pull_request" not in issue]
+    return {
+        "ok": True,
+        "http_status": 200,
+        "count": None if truncated else len(real),
+        "truncated": truncated,
+        "token_present": bool(token),
+        "issues": [_task(issue) for issue in real],
+    }
+
+
+def github_pulls():
+    _, owner, repo, branch, token, source, root = _targets()
+    if not root:
+        return _error_payload(GitHubError(0, "owner немесе repo бос.", "not-configured"), owner, repo, branch, token, source)
+    try:
+        pulls, truncated = _paginate(f"{root}/pulls?state=all&per_page=100", token, 3)
+    except GitHubError as error:
+        return _error_payload(error, owner, repo, branch, token, source)
+    return {
+        "ok": True,
+        "http_status": 200,
+        "count": None if truncated else len(pulls),
+        "open": sum(1 for pull in pulls if pull.get("state") == "open"),
+        "merged": sum(1 for pull in pulls if pull.get("merged_at")),
+        "truncated": truncated,
+        "token_present": bool(token),
+        "pulls": [{
+            "number": pull.get("number"),
+            "title": pull.get("title") or "",
+            "state": pull.get("state") or "",
+            "merged": bool(pull.get("merged_at")),
+            "url": pull.get("html_url") or "",
+        } for pull in pulls],
+    }
+
+
+def github_commits():
+    _, owner, repo, branch, token, source, root = _targets()
+    if not root:
+        return _error_payload(GitHubError(0, "owner немесе repo бос.", "not-configured"), owner, repo, branch, token, source)
+    try:
+        commits, truncated = _paginate(f"{root}/commits?per_page=100", token, 1)
+    except GitHubError as error:
+        return _error_payload(error, owner, repo, branch, token, source)
+    return {
+        "ok": True,
+        "http_status": 200,
+        "count": len(commits),
+        "truncated": truncated,
+        "token_present": bool(token),
+        "commits": [{
+            "sha": (commit.get("sha") or "")[:7],
+            "date": (((commit.get("commit") or {}).get("author") or {}).get("date")),
+            "message": (((commit.get("commit") or {}).get("message") or "").split("\n", 1)[0])[:120],
+        } for commit in commits],
+    }
+
+
+def github_overview():
+    health = github_health()
+    if not health.get("connected"):
+        return {
+            "ok": False,
+            "connection": health,
+            "issues": None,
+            "pulls": None,
+            "commits": None,
+            "error_message": health.get("error_message"),
+            "http_status": health.get("http_status"),
+        }
+    issues = github_issues()
+    pulls = github_pulls()
+    commits = github_commits()
+    failed = next((item for item in (issues, pulls, commits) if not item.get("ok")), None)
+    return {
+        "ok": failed is None,
+        "connection": health,
+        "issues": None if not issues.get("ok") else {"count": issues.get("count"), "http_status": 200, "truncated": issues.get("truncated")},
+        "pulls": None if not pulls.get("ok") else {"count": pulls.get("count"), "open": pulls.get("open"), "merged": pulls.get("merged"), "http_status": 200},
+        "commits": None if not commits.get("ok") else {"count": commits.get("count"), "truncated": commits.get("truncated"), "http_status": 200},
+        "error_message": None if failed is None else failed.get("error_message"),
+        "http_status": 200 if failed is None else failed.get("http_status"),
     }

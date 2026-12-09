@@ -89,6 +89,26 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 200, await runPm(['snapshot']));
         return;
     }
+    if (urlPath === '/api/pm/github/health') {
+        sendJson(res, 200, await runPm(['github-health']));
+        return;
+    }
+    if (urlPath === '/api/pm/github/issues') {
+        sendJson(res, 200, await runPm(['github-issues']));
+        return;
+    }
+    if (urlPath === '/api/pm/github/pulls') {
+        sendJson(res, 200, await runPm(['github-pulls']));
+        return;
+    }
+    if (urlPath === '/api/pm/github/commits') {
+        sendJson(res, 200, await runPm(['github-commits']));
+        return;
+    }
+    if (urlPath === '/api/pm/github/overview') {
+        sendJson(res, 200, await runPm(['github-overview']));
+        return;
+    }
     if (urlPath === '/api/pm/report' && req.method === 'POST') {
         try {
             const body = await readBody(req);
