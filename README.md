@@ -44,6 +44,23 @@ docs/security/
 
 </details>
 
+<details>
+<summary>ЛЗ 8</summary>
+
+docs/lab08/
+
+- [README.md](docs/lab08/README.md) — 1–8 апта индексі
+- [sow.md](docs/lab08/sow.md)
+- [sla_slo.md](docs/lab08/sla_slo.md)
+- [error_budget.md](docs/lab08/error_budget.md)
+- [annual_budget.md](docs/lab08/annual_budget.md)
+- [unit_economics.md](docs/lab08/unit_economics.md)
+- [deployment_comparison.md](docs/lab08/deployment_comparison.md)
+- [coffee_shop_budget.xlsx](docs/lab08/coffee_shop_budget.xlsx)
+- [milestone_1_defense.md](docs/lab08/milestone_1_defense.md)
+
+</details>
+
 Іске қосу:
 
 ```
