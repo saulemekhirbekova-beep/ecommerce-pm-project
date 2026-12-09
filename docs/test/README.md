@@ -2,7 +2,7 @@
 
 Жоба: Coffee Shop Management System. Қалта: `кофейня/`.
 
-Соңғы жүгірту: PASS 27, FAIL 0, BLOCKED 4.
+Соңғы жүгірту, ЛЗ 5: PASS 27, FAIL 0, BLOCKED 4. Әр жолдың жанында 5 тұр.
 
 - [Нәтиже](test_results.md)
 - [Жоспар](test_plan.md)

@@ -4,45 +4,45 @@
 
 Тест деректері Node процесінің жадындағы `localStorage` көшірмесінде. Браузердегі `restaurant_data` ашылмады және өзгертілмеді.
 
-| № | Тест | Нәтиже | Дәлел |
-| --- | --- | --- | --- |
-| 1 | Интерфейс: нақты өрістер | PASS | loginScreen, username, password, role, mainContent, loginForm |
-| 2 | Интерфейс: searchInput жоқ | PASS | index.html ішінде searchInput жоқ |
-| 3 | Сервер: AI жолдары | PASS | GET /api/ai/health және POST /api/ai/analyze |
-| 4 | Сервер: /api/menu жоқ | PASS | server.js мәзір API жарияламайды |
-| 5 | Бұрынғы tests/cafe_files.test.js | PASS | cafe files ok |
-| 6 | Мәзір: өнім қосу | PASS |  |
-| 7 | Мәзір: өнімді өзгерту | PASS |  |
-| 8 | Мәзір: өнімді жою | PASS |  |
-| 9 | Себет: қосу, алу және сома | PASS |  |
-| 10 | Тапсырыс: құру және сақтау | PASS |  |
-| 11 | Тапсырыс: бос себет сақталмайды | PASS |  |
-| 12 | Тапсырыс: күйін өзгерту | PASS |  |
-| 13 | Тапсырыс құрамын өзгерту | BLOCKED | orders.js editOrder тек хабарлама көрсетеді, құрамды өзгертпейді |
-| 14 | Клиент: қосу және телефонды тексеру | PASS |  |
-| 15 | Клиент: іздеу | PASS |  |
-| 16 | Төлем: жеткізілген тапсырыс | PASS |  |
-| 17 | Төлем: қайталама төлем жасалмайды | PASS |  |
-| 18 | Төлем: жеткізілмеген тапсырыс төленбейді | PASS |  |
-| 19 | Пікір: сақтау және көрсету | PASS |  |
-| 20 | Авторизация: дұрыс құпия сөз | PASS |  |
-| 21 | Авторизация: қате құпия сөз | PASS |  |
-| 22 | Есеп: тапсырыс және төлем сомасы | PASS |  |
-| 23 | Excel экспорт | BLOCKED | payments.js exportToExcel тек хабарлама көрсетеді, файл жасалмайды |
-| 24 | Тест деректері бөлек жадта | PASS | restaurant_data тек осы процесс жадында. Браузер жазбасына жазылмады. |
-| 25 | AI: сервер денсаулығы | PASS | {"ok":true,"provider":"local","model":"qwen2.5-1.5b-instruct-q4_k_m.gguf"} |
-| 26 | AI: бос пікір | PASS | HTTP 400 {"ok":false,"error":"Пікір мәтіні бос"} |
-| 27 | AI: бұзық JSON | PASS | HTTP 400 {"ok":false,"error":"Сұраныс JSON емес"} |
-| 28 | Мәзір сервер API емес | PASS | GET /api/menu HTTP 404. Мәзір localStorage ішінде. |
-| 29 | AI: дұрыс пікір талдауы | PASS | sentiment=Negative, 14757 ms |
-| 30 | test_lab9.py | BLOCKED | Python орнатылмаған. Windows Store stub. Сол тексеру Node тестінде орындалды. |
-| 31 | test_coffee_ui.py | BLOCKED | Python орнатылмаған. Windows Store stub. Сол тексеру Node тестінде орындалды. |
+| № | Тест | ЛЗ | Нәтиже | Дәлел |
+| --- | --- | --- | --- | --- |
+| 1 | Интерфейс: нақты өрістер | 5 | PASS | loginScreen, username, password, role, mainContent, loginForm |
+| 2 | Интерфейс: searchInput жоқ | 5 | PASS | index.html ішінде searchInput жоқ |
+| 3 | Сервер: AI жолдары | 5 | PASS | GET /api/ai/health және POST /api/ai/analyze |
+| 4 | Сервер: /api/menu жоқ | 5 | PASS | server.js мәзір API жарияламайды |
+| 5 | Бұрынғы tests/cafe_files.test.js | 5 | PASS | cafe files ok |
+| 6 | Мәзір: өнім қосу | 5 | PASS |  |
+| 7 | Мәзір: өнімді өзгерту | 5 | PASS |  |
+| 8 | Мәзір: өнімді жою | 5 | PASS |  |
+| 9 | Себет: қосу, алу және сома | 5 | PASS |  |
+| 10 | Тапсырыс: құру және сақтау | 5 | PASS |  |
+| 11 | Тапсырыс: бос себет сақталмайды | 5 | PASS |  |
+| 12 | Тапсырыс: күйін өзгерту | 5 | PASS |  |
+| 13 | Тапсырыс құрамын өзгерту | 5 | BLOCKED | orders.js editOrder тек хабарлама көрсетеді, құрамды өзгертпейді |
+| 14 | Клиент: қосу және телефонды тексеру | 5 | PASS |  |
+| 15 | Клиент: іздеу | 5 | PASS |  |
+| 16 | Төлем: жеткізілген тапсырыс | 5 | PASS |  |
+| 17 | Төлем: қайталама төлем жасалмайды | 5 | PASS |  |
+| 18 | Төлем: жеткізілмеген тапсырыс төленбейді | 5 | PASS |  |
+| 19 | Пікір: сақтау және көрсету | 5 | PASS |  |
+| 20 | Авторизация: дұрыс құпия сөз | 5 | PASS |  |
+| 21 | Авторизация: қате құпия сөз | 5 | PASS |  |
+| 22 | Есеп: тапсырыс және төлем сомасы | 5 | PASS |  |
+| 23 | Excel экспорт | 5 | BLOCKED | payments.js exportToExcel тек хабарлама көрсетеді, файл жасалмайды |
+| 24 | Тест деректері бөлек жадта | 5 | PASS | restaurant_data тек осы процесс жадында. Браузер жазбасына жазылмады. |
+| 25 | AI: сервер денсаулығы | 5 | PASS | {"ok":true,"provider":"local","model":"qwen2.5-1.5b-instruct-q4_k_m.gguf"} |
+| 26 | AI: бос пікір | 5 | PASS | HTTP 400 {"ok":false,"error":"Пікір мәтіні бос"} |
+| 27 | AI: бұзық JSON | 5 | PASS | HTTP 400 {"ok":false,"error":"Сұраныс JSON емес"} |
+| 28 | Мәзір сервер API емес | 5 | PASS | GET /api/menu HTTP 404. Мәзір localStorage ішінде. |
+| 29 | AI: дұрыс пікір талдауы | 5 | PASS | sentiment=Negative, 14757 ms |
+| 30 | test_lab9.py | 5 | BLOCKED | Python орнатылмаған. Windows Store stub. Сол тексеру Node тестінде орындалды. |
+| 31 | test_coffee_ui.py | 5 | BLOCKED | Python орнатылмаған. Windows Store stub. Сол тексеру Node тестінде орындалды. |
 
-| Нәтиже | Саны |
-| --- | ---: |
-| PASS | 27 |
-| FAIL | 0 |
-| BLOCKED | 4 |
+| ЛЗ | Нәтиже | Саны |
+| --- | --- | ---: |
+| 5 | PASS | 27 |
+| 5 | FAIL | 0 |
+| 5 | BLOCKED | 4 |
 
 ## Түзету
 

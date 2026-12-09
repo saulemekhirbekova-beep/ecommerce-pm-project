@@ -480,19 +480,19 @@ function writeDocs() {
         "",
         "Тест деректері Node процесінің жадындағы `localStorage` көшірмесінде. Браузердегі `restaurant_data` ашылмады және өзгертілмеді.",
         "",
-        "| № | Тест | Нәтиже | Дәлел |",
-        "| --- | --- | --- | --- |"
+        "| № | Тест | ЛЗ | Нәтиже | Дәлел |",
+        "| --- | --- | --- | --- | --- |"
     ];
     results.forEach((row, index) => {
-        lines.push(`| ${index + 1} | ${row.name} | ${row.status} | ${(row.detail || "").replace(/\|/g, "/").replace(/\n/g, " ")} |`);
+        lines.push(`| ${index + 1} | ${row.name} | 5 | ${row.status} | ${(row.detail || "").replace(/\|/g, "/").replace(/\n/g, " ")} |`);
     });
     lines.push(
         "",
-        "| Нәтиже | Саны |",
-        "| --- | ---: |",
-        `| PASS | ${counts.PASS || 0} |`,
-        `| FAIL | ${counts.FAIL || 0} |`,
-        `| BLOCKED | ${counts.BLOCKED || 0} |`,
+        "| ЛЗ | Нәтиже | Саны |",
+        "| --- | --- | ---: |",
+        `| 5 | PASS | ${counts.PASS || 0} |`,
+        `| 5 | FAIL | ${counts.FAIL || 0} |`,
+        `| 5 | BLOCKED | ${counts.BLOCKED || 0} |`,
         "",
         "## Түзету",
         "",
