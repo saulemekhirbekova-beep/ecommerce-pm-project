@@ -21,7 +21,7 @@
 | `tests/load/static_page.js` | іске қосылмады. `k6` осы компьютерде жоқ |
 | Uptime Kuma | іске қосылмады. Docker қозғалтқышы жауап бермеді |
 
-CI-ға тек pytest қосылды. Playwright пен k6 10 минуттық тексеруге кіргізілмеді. Playwright браузері шамамен 200 МБ. k6 орнатылмаған.
+CI-ға тек pytest қосылды. Жүгірту [48259231027](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48259231027) жасыл. Playwright пен k6 10 минуттық тексеруге кіргізілмеді. Playwright браузері шамамен 200 МБ. k6 орнатылмаған.
 
 ## Қолмен қалатын іс
 
