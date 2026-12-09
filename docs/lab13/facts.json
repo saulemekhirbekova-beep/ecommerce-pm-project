@@ -1,0 +1,371 @@
+{
+  "repository": "saulemekhirbekova-beep/ecommerce-pm-project",
+  "milestones": [
+    {
+      "title": "15-апта қорғау",
+      "state": "open",
+      "due_on": null
+    },
+    {
+      "title": "Келесі өнім",
+      "state": "open",
+      "due_on": null
+    },
+    {
+      "title": "ЛЗ 1–15",
+      "state": "open",
+      "due_on": null
+    },
+    {
+      "title": "US-01–US-06",
+      "state": "open",
+      "due_on": null
+    }
+  ],
+  "milestone_note": "Milestone бар. 1-спринт және 2-спринт деген атау жоқ. due_on бос болса, мерзім Ақпарат жеткіліксіз.",
+  "issues_open": 18,
+  "issues_closed": 29,
+  "pulls_open": 0,
+  "pulls_closed": 8,
+  "pulls_merged": 7,
+  "commit_count_since_2026_11_01": 51,
+  "recent_commits": [
+    {
+      "sha": "17bc61b",
+      "date": "2026-12-09",
+      "message": "Merge pull request #55 from saulemekhirbekova-beep/feature/lab12-ai-evals-cost-risks"
+    },
+    {
+      "sha": "715fec7",
+      "date": "2026-12-09",
+      "message": "Measure the review analyzer against a keyword baseline."
+    },
+    {
+      "sha": "d54345d",
+      "date": "2026-12-09",
+      "message": "Merge pull request #54 from saulemekhirbekova-beep/feature/lab11-uat-runbook"
+    },
+    {
+      "sha": "032154d",
+      "date": "2026-12-09",
+      "message": "Record the 9 December cafe check in the UAT protocol and runbook."
+    },
+    {
+      "sha": "e05b6ff",
+      "date": "2026-12-09",
+      "message": "Prepare blank UAT and runbook sheets for a second person."
+    },
+    {
+      "sha": "3b79db4",
+      "date": "2026-12-09",
+      "message": "Merge pull request #53 from saulemekhirbekova-beep/feature/lab11-uat-runbook"
+    },
+    {
+      "sha": "abfc89b",
+      "date": "2026-12-09",
+      "message": "Record the green CI run after the lab 11 audit."
+    },
+    {
+      "sha": "06a4520",
+      "date": "2026-12-09",
+      "message": "Align the lab 11 plan, UAT, and runbook with the real cafe limits."
+    },
+    {
+      "sha": "6b9eb65",
+      "date": "2026-12-09",
+      "message": "Record the green lab 11 CI run in the acceptance report."
+    },
+    {
+      "sha": "d0c575e",
+      "date": "2026-12-09",
+      "message": "Add the lab 11 acceptance plan and checks for the real cafe routes."
+    }
+  ],
+  "actions": [
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48270891605"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48270668175"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48266391467"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48266378848"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48262380274"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48261652656"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48261481611"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48259417014"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48259231027"
+    },
+    {
+      "name": "CI",
+      "conclusion": "success",
+      "status": "completed",
+      "created_at": "2026-12-09",
+      "html_url": "https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/actions/runs/48256860305"
+    }
+  ],
+  "actions_note": "Соңғы Actions жазбасы GitHub-тан алынды.",
+  "sprints": [
+    {
+      "id": "sprint1",
+      "name": "1-спринт",
+      "source": "docs/lab09/sprint_1_plan.md",
+      "start": "2026-11-16",
+      "end": "2026-11-20",
+      "calendar_note": "Бұл күндер ЛЗ 9 құжатында симуляция деп жазылған. GitHub Milestone емес. Күн ойдан қойылмады, құжаттан алынды.",
+      "planned": 6,
+      "open": 0,
+      "closed": 6,
+      "missing": [],
+      "issues": [
+        {
+          "number": 38,
+          "title": "Қонақ мәзірді құпия сөзсіз ашады",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 25,
+          "title": "Қызметкер өз рөлімен кіреді",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 26,
+          "title": "Даяшы үстелге тапсырыс ашады",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 27,
+          "title": "Аспаз тапсырыс күйін ауыстырады",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 28,
+          "title": "Кассир төлемді белгілейді",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 29,
+          "title": "Қонақ пікір қалдырады",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        }
+      ],
+      "pulls": [],
+      "pull_count": 0,
+      "merged_pull_count": 0,
+      "commits": [],
+      "commit_count": 0,
+      "blocked": [],
+      "blocked_note": "Blocked белгісі бар Issue саны. Белгі жоқ болса, тізім бос. Тақта бағаны GitHub-та жоқ.",
+      "in_progress": [],
+      "in_progress_note": "Атауында progress бар белгі. Белгі жоқ болса, In Progress саны GitHub-та Ақпарат жеткіліксіз."
+    },
+    {
+      "id": "sprint2",
+      "name": "2-спринт",
+      "source": "docs/lab09/sprint_2_plan.md",
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "calendar_note": "Бұл күндер ЛЗ 9 құжатында симуляция деп жазылған. GitHub Milestone емес. Күн ойдан қойылмады, құжаттан алынды.",
+      "planned": 6,
+      "open": 0,
+      "closed": 6,
+      "missing": [],
+      "issues": [
+        {
+          "number": 30,
+          "title": "Менеджер ұсынылған жауапты өзі жібереді",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 39,
+          "title": "Қонақ бронды 11 цифрлы телефонмен жасайды",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "size-s",
+            "user-story",
+            "priority-medium"
+          ]
+        },
+        {
+          "number": 26,
+          "title": "Даяшы үстелге тапсырыс ашады",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 27,
+          "title": "Аспаз тапсырыс күйін ауыстырады",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 28,
+          "title": "Кассир төлемді белгілейді",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        },
+        {
+          "number": 25,
+          "title": "Қызметкер өз рөлімен кіреді",
+          "state": "closed",
+          "closed_at": "2026-12-08",
+          "labels": [
+            "story",
+            "mvp",
+            "size-s",
+            "user-story",
+            "priority-high"
+          ]
+        }
+      ],
+      "pulls": [],
+      "pull_count": 0,
+      "merged_pull_count": 0,
+      "commits": [
+        {
+          "sha": "fd3387e",
+          "date": "2026-11-25",
+          "message": "Add the measured week 12 AI review lab with six documents."
+        },
+        {
+          "sha": "e856e37",
+          "date": "2026-11-25",
+          "message": "Add Lab 12 coffee-shop AI plan with a measured local eval."
+        }
+      ],
+      "commit_count": 2,
+      "blocked": [],
+      "blocked_note": "Blocked белгісі бар Issue саны. Белгі жоқ болса, тізім бос. Тақта бағаны GitHub-та жоқ.",
+      "in_progress": [],
+      "in_progress_note": "Атауында progress бар белгі. Белгі жоқ болса, In Progress саны GitHub-та Ақпарат жеткіліксіз."
+    }
+  ]
+}

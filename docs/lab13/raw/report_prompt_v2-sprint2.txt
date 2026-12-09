@@ -1,0 +1,23 @@
+The JSON data provided describes a Sprint in a project management system. The Sprint is named "2-спринт" and has the following details:
+
+- Sprint ID: "sprint2"
+- Sprint Name: "2-спринт"
+- Sprint Source: "docs/lab09/sprint_2_plan.md"
+- Sprint Start Date: "2026-11-23"
+- Sprint End Date: "2026-11-27"
+- Sprint Calendar Note: "This sprint is for the Lab 9 project. The milestone is not planned. The sprint is not open, but it is closed."
+- Sprint Planned: 6
+- Sprint Open: 0
+- Sprint Closed: 6
+- Sprint Missing: []
+- Sprint Issues: 6 issues, including:
+  - Issue 30: "Manager's answer is not provided"
+  - Issue 39: "Phone number is not provided"
+  - Issue 26: "Measurement report is not provided"
+  - Issue 27: "Assemble report is not provided"
+  - Issue 28: "Cashier's report is not provided"
+  - Issue 25: "Customer's report is not provided"
+
+The Sprint Pulls are empty, with 0 pull requests and 0 merged pull requests. The Sprint Commits are also empty, with 2 commits. The Sprint Blocked is empty, with no blocked issues. The Sprint In Progress is empty, with no in-progress issues. The Sprint In Progress Note is empty, with no in-progress notes.
+
+The Sprint Repository is "saulemekhirbekova-beep/ecommerce-pm-project".
