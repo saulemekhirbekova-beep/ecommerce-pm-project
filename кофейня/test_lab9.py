@@ -1,34 +1,61 @@
-import requests
+"""Кофейня серверінің нақты жолдарын тексереді.
 
-# Кофейня backend API серверінің адресі (егер сервер іске қосылып тұрса)
-# Немесе тест ретінде mock endpoint (мысалы, https://jsonplaceholder.typicode.com) қолдануға болады
-BASE_URL = "http://127.0.0.1:5000/api"
+Мәзір мен тапсырыс localStorage ішінде. /api/menu және /api/orders жоқ.
+Серверде тек /api/ai/health және /api/ai/analyze бар.
+"""
 
-def test_get_menu():
-    print("\n--- 1. GET /api/menu тексеру ---")
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+BASE = os.environ.get("COFFEE_TEST_URL", "http://127.0.0.1:8097")
+
+
+def call(method, path, body=None, raw=None):
+    data = raw if raw is not None else (None if body is None else json.dumps(body).encode("utf-8"))
+    request = urllib.request.Request(BASE + path, data=data, method=method)
+    if body is not None:
+        request.add_header("Content-Type", "application/json")
     try:
-        response = requests.get(f"{BASE_URL}/menu")
-        print(f"Status Code: {response.status_code}")
-        assert response.status_code == 200, "Қате: Статус 200 болуы керек!"
-        print("Тест сәтті өтті: Мәзір тізімі алынды.")
-    except Exception as e:
-        print(f"Серверге қосылу мүмкін болмады немесе қате: {e}")
+        with urllib.request.urlopen(request, timeout=15) as response:
+            return response.status, response.read().decode("utf-8")
+    except urllib.error.HTTPError as error:
+        return error.code, error.read().decode("utf-8")
 
-def test_create_order():
-    print("\n--- 2. POST /api/orders тексеру ---")
-    payload = {
-        "item": "Latte",
-        "quantity": 2,
-        "price": 1500
-    }
+
+def main():
     try:
-        response = requests.post(f"{BASE_URL}/orders", json=payload)
-        print(f"Status Code: {response.status_code}")
-        assert response.status_code in [200, 201], "Қате: Тапсырыс жасалмады!"
-        print("Тест сәтті өтті: Тапсырыс қабылданды.")
-    except Exception as e:
-        print(f"Қате орын алды: {e}")
+        status, text = call("GET", "/api/ai/health")
+    except Exception as error:
+        print("BLOCKED серверге қосылу мүмкін болмады:", error)
+        return 2
+    health = json.loads(text)
+    if status != 200 or "provider" not in health:
+        print("FAIL AI health", status, text)
+        return 1
+    print("PASS AI health", text)
+
+    status, text = call("POST", "/api/ai/analyze", {"text": " "})
+    if status != 400:
+        print("FAIL бос пікір", status, text)
+        return 1
+    print("PASS бос пікір", status)
+
+    status, text = call("POST", "/api/ai/analyze", raw=b"{")
+    if status != 400:
+        print("FAIL бұзық JSON", status, text)
+        return 1
+    print("PASS бұзық JSON", status)
+
+    status, text = call("GET", "/api/menu")
+    if status == 200:
+        print("FAIL /api/menu бар деп шықты", text[:200])
+        return 1
+    print("PASS /api/menu жоқ", status)
+    return 0
+
 
 if __name__ == "__main__":
-    test_get_menu()
-    test_create_order()
+    sys.exit(main())

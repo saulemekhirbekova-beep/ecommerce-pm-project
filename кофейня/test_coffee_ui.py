@@ -1,42 +1,23 @@
-import time
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
+"""Кофейняның нақты кіру бетін тексереді.
 
-def test_coffee_shop_webapp():
-    # Chrome браузерін іске қосу
-    driver = webdriver.Chrome()
-    driver.maximize_window()
-    
-    try:
-        # 1. Веб-қосымшаны ашу (өз локалды немесе сервердегі адресіңізді жазыңыз)
-        driver.get("http://127.0.0.1:5500/index.html")
-        time.sleep(2)
-        
-        # 2. UI элементтерін тексеру (Мысалы: Басты беттің жүктелуі)
-        print("-> Веб-қосымша сәтті ашылды.")
-        
-        # 3. Login немесе Авторизация тесті (бар болса)
-        # login_btn = driver.find_element(By.ID, "loginBtn")
-        # login_btn.click()
-        
-        # 4. Іздеу (Search) функциясын тексеру
-        search_input = driver.find_element(By.ID, "searchInput") # немесе басқа селектор
-        search_input.send_keys("Капучино")
-        search_input.send_keys(Keys.RETURN)
-        time.sleep(2)
-        print("-> Іздеу тесті сәтті орындалды.")
-        
-        # 5. Скриншот сақтау (Есеп үшін маңызды)
-        driver.save_screenshot("test_result_coffee.png")
-        print("-> Тест скриншоты 'test_result_coffee.png' болып сақталды.")
-        
-    except Exception as e:
-        print(f"Қате орын алды: {e}")
-    
-    finally:
-        # Браузерді жабу
-        driver.quit()
+Selenium және searchInput қолданылмайды. index.html ішінде ондай өріс жоқ.
+"""
 
-if __name__ == "__main__":
-    test_coffee_shop_webapp()
+import sys
+from pathlib import Path
+
+html = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+required = ["loginScreen", "username", "password", "role", "mainContent", "loginForm"]
+missing = [item for item in required if f'id="{item}"' not in html]
+
+if missing:
+    print("FAIL жоқ өрістер:", ", ".join(missing))
+    sys.exit(1)
+if 'id="searchInput"' in html:
+    print("FAIL searchInput күтпеген жерден бар")
+    sys.exit(1)
+if "js/menu.js" not in html or "js/orders.js" not in html or "js/auth.js" not in html:
+    print("FAIL модуль скрипті қосылмаған")
+    sys.exit(1)
+print("PASS кіру бетінің нақты өрістері бар, searchInput жоқ")
+sys.exit(0)

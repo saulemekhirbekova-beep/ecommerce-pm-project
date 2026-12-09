@@ -167,6 +167,7 @@ RACI матрицасында:
 | 6 | [lab05_raci.md](lab05_raci.md) | Жауапкершілік матрицасы |
 | 7 | [lab05_capacity.md](lab05_capacity.md) | Capacity есептеуі |
 | 8 | [lab05_summary.md](lab05_summary.md) | Қорытынды есеп |
+| 9 | [test/README.md](test/README.md) | ЛЗ 5. Тестілеу: нәтиже, жоспар, кейстер |
 
 <details>
 <summary>docs/</summary>
@@ -180,6 +181,11 @@ RACI матрицасында:
 - [lab05_raci.md](lab05_raci.md)
 - [lab05_capacity.md](lab05_capacity.md)
 - [lab05_summary.md](lab05_summary.md)
+- test/
+  - [README.md](test/README.md)
+  - [test_results.md](test/test_results.md)
+  - [test_plan.md](test/test_plan.md)
+  - [test_cases.md](test/test_cases.md)
 
 </details>
 

@@ -18,6 +18,11 @@ docs/
 - [lab05_raci.md](docs/lab05_raci.md)
 - [lab05_capacity.md](docs/lab05_capacity.md)
 - [lab05_summary.md](docs/lab05_summary.md)
+- test/
+  - [README.md](docs/test/README.md)
+  - [test_results.md](docs/test/test_results.md)
+  - [test_plan.md](docs/test/test_plan.md)
+  - [test_cases.md](docs/test/test_cases.md)
 
 </details>
 

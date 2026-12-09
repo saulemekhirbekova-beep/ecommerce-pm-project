@@ -36,5 +36,10 @@ docs/
 - [lab05_raci.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_raci.md)
 - [lab05_capacity.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_capacity.md)
 - [lab05_summary.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/lab05_summary.md)
+- test/
+  - [README.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/test/README.md)
+  - [test_results.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/test/test_results.md)
+  - [test_plan.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/test/test_plan.md)
+  - [test_cases.md](https://github.com/saulemekhirbekova-beep/ecommerce-pm-project/blob/main/docs/test/test_cases.md)
 
 </details>

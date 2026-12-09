@@ -132,6 +132,12 @@ const paymentsModule = {
             return;
         }
 
+        const alreadyPaid = order.paid || (storage.read('payments') || []).some((payment) => payment.orderId === orderId && !payment.deliveryOrder);
+        if (alreadyPaid) {
+            auth.showNotification('Бұл тапсырыс бұрын төленген!', 'error');
+            return;
+        }
+
         const payment = storage.create('payments', {
             orderId,
             amount: order.total,
