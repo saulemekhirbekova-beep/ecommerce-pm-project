@@ -40,6 +40,7 @@ docs/security/
 - [gitleaks_report.md](docs/security/gitleaks_report.md)
 - [sbom.cdx.json](docs/security/sbom.cdx.json)
 - [lab07_summary.md](docs/security/lab07_summary.md)
+- [security/README.md](docs/security/README.md) — ЛЗ 7 дәлелдері және скриншоттар
 
 </details>
 

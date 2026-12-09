@@ -36,7 +36,36 @@ Trivy 0.77.0: `cross-spawn` 7.0.6 CRITICAL, `tar` 7.5.23 HIGH. Екеуі `node-
 - `docs/security/lab07_summary.md`
 - `docs/security/screenshots/README.md`
 
-Threat Dragon: https://www.threatdragon.com/ адресін ашып, Open an existing model деп `threat_dragon_model.json` файлын таңдаңыз. Диаграмма атауы: «Тапсырыс және localStorage».
+## Threat Dragon
+
+Модель `docs/security/threat_dragon_model.json` Threat Dragon v2.6.2-latest ішіне импортталды. Нұсқа 2.2.0 қабылданды, диаграмма ашылды. Атауы: «Тапсырыс және localStorage». Иесі: Сауле.
+
+Диаграммада: External User, Coffee Shop Web Application, localStorage restaurant_data, API Server, AI Service, төрт data flow, екі trust boundary (Браузер шекарасы, Компьютер шекарасы).
+
+Есеп: 7 қауіп. Open 6, Mitigated 1. Mitigated тек статикалық файл жолы (`filePath.startsWith(ROOT)`). Қалған шаралар орындалмаған, Open қалды.
+
+STRIDE: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege.
+
+Кенептегі flow жазуы құралда әдепкі «Data Flow» болып тұрады. Атаулар модельдің `data.name` өрісінде және есепте қазақша. Диаграмма скриншотында сол атаулар көрсетілген.
+
+## Скриншоттар
+
+Барлығы `docs/security/screenshots/` ішінде. Құпия мән жоқ.
+
+| Файл | Нені дәлелдейді |
+| --- | --- |
+| threat-dragon-main.png | Threat Dragon v2.6.2 негізгі терезесі, local-user сессиясы |
+| threat-model-diagram.png | Coffee Shop диаграммасы: компоненттер, ағындар, trust boundary |
+| stride-threats.png | Spoofing, Elevation of Privilege, Tampering, Repudiation, Information Disclosure |
+| stride-threat-details.png | Қалған жолдар: Tampering Mitigated және Denial of Service Open, сипаттама мен қорғаныс |
+| raid-register.png | GitHub-тағы RAID журналы |
+| emv-analysis.png | EMV кестесі, қосынды 83.40 сағат |
+| trivy-results.png | Trivy командасы: CRITICAL 1, HIGH 24, MEDIUM 1, барлығы 26 |
+| gitleaks-results.png | Gitleaks командасы: 21 commit, no leaks found. `finmodel.ods` blob оқылмады |
+| compliance-checklist.png | Сәйкестік чек-парағының басы |
+| github-issues.png | #45, #44, #43 үш SECURITY issue |
+
+Gitleaks скриншоты 2026-12-09 12:28 қайта жүргізілді. Алдыңғы мәтінді есеп 20 commit еді. Кейінгі commit қосылған соң 21 commit шықты. Құпия екі ретте де жоқ.
 
 Тексеру командасы:
 
