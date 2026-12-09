@@ -10,7 +10,7 @@
 | 4 | [requirements/README.md](requirements/README.md), [lab04_requirements_storymap.md](lab04_requirements_storymap.md) |
 | 5 | [ЛЗ 5](#lz-5) |
 | 6 | [lab06_estimation.md](lab06_estimation.md), [lab06_client_slide.md](lab06_client_slide.md), `scripts/cafe_forecast.js` |
-| 7 | [lab07_risks_security_compliance.md](lab07_risks_security_compliance.md) |
+| 7 | [lab07_risks_security_compliance.md](lab07_risks_security_compliance.md), [security/lab07_summary.md](security/lab07_summary.md) |
 | 8 | [lab08_sow_sla_budget.md](lab08_sow_sla_budget.md) |
 | 9 | [lab09_sprints_flow_metrics.md](lab09_sprints_flow_metrics.md) |
 | 10 | [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md) |
@@ -41,6 +41,25 @@ docs/
   - [test_results.md](test/test_results.md)
   - [test_plan.md](test/test_plan.md)
   - [test_cases.md](test/test_cases.md)
+
+</details>
+
+<a id="lz-7"></a>
+
+<details>
+<summary>ЛЗ 7</summary>
+
+security/
+
+- [raid.md](security/raid.md)
+- [emv_analysis.md](security/emv_analysis.md)
+- [stride_threat_model.md](security/stride_threat_model.md)
+- [threat_dragon_model.json](security/threat_dragon_model.json)
+- [compliance_checklist.md](security/compliance_checklist.md)
+- [trivy_report.md](security/trivy_report.md)
+- [gitleaks_report.md](security/gitleaks_report.md)
+- [sbom.cdx.json](security/sbom.cdx.json)
+- [lab07_summary.md](security/lab07_summary.md)
 
 </details>
 

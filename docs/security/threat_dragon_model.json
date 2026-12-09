@@ -1,0 +1,321 @@
+{
+  "version": "2.2.0",
+  "summary": {
+    "title": "Coffee Shop тапсырыс және сақтау",
+    "owner": "Сауле",
+    "description": "Клиент тапсырысы браузердегі restaurant_data кілтінде сақталады. Сервер тапсырыс API бермейді. AI жергілікті модель.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      { "name": "Сауле" }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Тапсырыс және localStorage",
+        "diagramType": "STRIDE",
+        "thumbnail": "",
+        "version": "2.2.0",
+        "description": "Сыртқы пайдаланушы, бет, Node сервері, localStorage және жергілікті AI.",
+        "cells": [
+          {
+            "id": "b-browser",
+            "shape": "trust-boundary-box",
+            "zIndex": 1,
+            "position": { "x": 40, "y": 40 },
+            "size": { "width": 520, "height": 280 },
+            "attrs": { "headerText": { "text": "Браузер шекарасы" } },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Браузер шекарасы",
+              "description": "Бет пен localStorage бір браузерде.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "id": "b-server",
+            "shape": "trust-boundary-box",
+            "zIndex": 1,
+            "position": { "x": 620, "y": 40 },
+            "size": { "width": 420, "height": 420 },
+            "attrs": { "headerText": { "text": "Компьютер шекарасы" } },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Компьютер шекарасы",
+              "description": "Node процесі мен модель файлы сол компьютерде.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": true
+            }
+          },
+          {
+            "id": "actor-user",
+            "shape": "actor",
+            "zIndex": 10,
+            "position": { "x": 70, "y": 360 },
+            "size": { "width": 140, "height": 80 },
+            "attrs": { "text": { "text": "External User" }, "body": { "stroke": "#333333", "strokeWidth": 1 } },
+            "data": {
+              "type": "tm.Actor",
+              "name": "External User",
+              "description": "Қонақ, даяшы, кассир немесе менеджер.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "t-spoof",
+                  "title": "Әдепкі сөзбен кіру",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Қызметкер сөзі мен рөлі браузердегі users жиымымен тексеріледі. Әдепкі сөздер storage.js ішінде.",
+                  "mitigation": "Жария адреске қоймау. Хэш пен әдепкі сөз Issue-да.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "proc-web",
+            "shape": "process",
+            "zIndex": 10,
+            "position": { "x": 250, "y": 110 },
+            "size": { "width": 180, "height": 90 },
+            "attrs": { "text": { "text": "Coffee Shop Web Application" }, "body": { "stroke": "#333333", "strokeWidth": 1 } },
+            "data": {
+              "type": "tm.Process",
+              "name": "Coffee Shop Web Application",
+              "description": "index.html және js қалтасы. Рөлді sessionStorage оқиды.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isWebApplication": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": true,
+              "threats": [
+                {
+                  "id": "t-elev",
+                  "title": "Сессиядағы рөлді ауыстыру",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of Privilege",
+                  "description": "currentUser.role sessionStorage ішінде. Сервер рөлді қайта оқымайды.",
+                  "mitigation": "Рөлді серверде қайта тексеру. Әзірге Open.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "store-local",
+            "shape": "store",
+            "zIndex": 10,
+            "position": { "x": 250, "y": 230 },
+            "size": { "width": 180, "height": 70 },
+            "attrs": { "text": { "text": "localStorage restaurant_data" }, "body": { "stroke": "#333333", "strokeWidth": 1 } },
+            "data": {
+              "type": "tm.Store",
+              "name": "localStorage restaurant_data",
+              "description": "Тапсырыс, клиент, төлем белгісі, пікір және журнал. Дерекқор жоқ.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isEncrypted": false,
+              "storesCredentials": true,
+              "storesInventory": true,
+              "threats": [
+                {
+                  "id": "t-tamp",
+                  "title": "Тапсырыс сомасын өзгерту",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "order.total браузерде өзгереді. Сервер қайта санамайды.",
+                  "mitigation": "Тапсырысты серверде сақтау әлі жоқ.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "t-rep",
+                  "title": "Журналды сол кілттен өшіру",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "storage.log сол restaurant_data ішіне жазады.",
+                  "mitigation": "Бөлек сервер журналы жоқ.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "t-info",
+                  "title": "Телефон мен пікір ашық жатады",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information Disclosure",
+                  "description": "Аты, телефон, email және пікір шифрсыз.",
+                  "mitigation": "Көшірмені репозиторийге салмау.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "proc-api",
+            "shape": "process",
+            "zIndex": 10,
+            "position": { "x": 700, "y": 110 },
+            "size": { "width": 180, "height": 90 },
+            "attrs": { "text": { "text": "API Server" }, "body": { "stroke": "#333333", "strokeWidth": 1 } },
+            "data": {
+              "type": "tm.Process",
+              "name": "API Server",
+              "description": "server.js. Статика және /api/ai/health, /api/ai/analyze. Тапсырыс жолы жоқ.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isWebApplication": false,
+              "handlesCardPayment": false,
+              "threats": [
+                {
+                  "id": "t-path",
+                  "title": "Статикалық файл жолы",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Сұралған файл сервер қалтасынан шықпауы керек.",
+                  "mitigation": "filePath.startsWith(ROOT) тексерісі бар.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "proc-ai",
+            "shape": "process",
+            "zIndex": 10,
+            "position": { "x": 700, "y": 280 },
+            "size": { "width": 180, "height": 90 },
+            "attrs": { "text": { "text": "AI Service" }, "body": { "stroke": "#333333", "strokeWidth": 1 } },
+            "data": {
+              "type": "tm.Process",
+              "name": "AI Service",
+              "description": "Жергілікті Qwen. Ұсынылған жауап көшіріледі, жіберілмейді.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "t-dos",
+                  "title": "Ұзын пікір процесті бөгейді",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of Service",
+                  "description": "Бір Node процесі бетті де, модельді де көтереді. Кіріс ұзындығының шегі жоқ.",
+                  "mitigation": "Бос мәтін 400. Ұзындық шегі әлі жоқ.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "f1",
+            "shape": "flow",
+            "zIndex": 5,
+            "source": { "cell": "actor-user" },
+            "target": { "cell": "proc-web" },
+            "attrs": { "line": { "stroke": "#333333", "targetMarker": { "name": "block" } } },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Тапсырыс енгізеді",
+              "description": "Браузердегі форма.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "browser",
+              "threats": []
+            }
+          },
+          {
+            "id": "f2",
+            "shape": "flow",
+            "zIndex": 5,
+            "source": { "cell": "proc-web" },
+            "target": { "cell": "store-local" },
+            "attrs": { "line": { "stroke": "#333333", "targetMarker": { "name": "block" } } },
+            "data": {
+              "type": "tm.Flow",
+              "name": "restaurant_data жазады",
+              "description": "localStorage.setItem",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": false,
+              "protocol": "localStorage",
+              "threats": []
+            }
+          },
+          {
+            "id": "f3",
+            "shape": "flow",
+            "zIndex": 5,
+            "source": { "cell": "proc-web" },
+            "target": { "cell": "proc-api" },
+            "attrs": { "line": { "stroke": "#333333", "targetMarker": { "name": "block" } } },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Пікір мәтінін жібереді",
+              "description": "POST /api/ai/analyze. Тапсырыс бұл жолмен кетпейді.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": false,
+              "protocol": "HTTP",
+              "threats": []
+            }
+          },
+          {
+            "id": "f4",
+            "shape": "flow",
+            "zIndex": 5,
+            "source": { "cell": "proc-api" },
+            "target": { "cell": "proc-ai" },
+            "attrs": { "line": { "stroke": "#333333", "targetMarker": { "name": "block" } } },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Жергілікті модельге береді",
+              "description": "Сыртқы ақылы API шақырылмайды.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": false,
+              "protocol": "in-process",
+              "threats": []
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Сауле",
+    "threatTop": 7
+  }
+}

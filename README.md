@@ -26,6 +26,23 @@ docs/
 
 </details>
 
+<details>
+<summary>ЛЗ 7</summary>
+
+docs/security/
+
+- [raid.md](docs/security/raid.md)
+- [emv_analysis.md](docs/security/emv_analysis.md)
+- [stride_threat_model.md](docs/security/stride_threat_model.md)
+- [threat_dragon_model.json](docs/security/threat_dragon_model.json)
+- [compliance_checklist.md](docs/security/compliance_checklist.md)
+- [trivy_report.md](docs/security/trivy_report.md)
+- [gitleaks_report.md](docs/security/gitleaks_report.md)
+- [sbom.cdx.json](docs/security/sbom.cdx.json)
+- [lab07_summary.md](docs/security/lab07_summary.md)
+
+</details>
+
 Іске қосу:
 
 ```
