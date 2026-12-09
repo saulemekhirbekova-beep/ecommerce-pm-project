@@ -16,7 +16,7 @@
 | 10 | [lab10/README.md](lab10/README.md), [lab10_cicd_dora_release.md](lab10_cicd_dora_release.md) |
 | 11 | [lab11/README.md](lab11/README.md), [lab11_qa_uat_operations.md](lab11_qa_uat_operations.md) |
 | 12 | [lab12/README.md](lab12/README.md), [ai/README.md](ai/README.md), [lab12_ai_function.md](lab12_ai_function.md) |
-| 13 | [lab13_pm_assistant.md](lab13_pm_assistant.md) |
+| 13 | [lab13/README.md](lab13/README.md), [lab13_pm_assistant.md](lab13_pm_assistant.md) |
 | 14 | [lab14_portfolio.md](lab14_portfolio.md), [lab14_dashboard.html](lab14_dashboard.html) |
 | 15 | [lab15_defense.md](lab15_defense.md), [lab15_lessons.md](lab15_lessons.md) |
 

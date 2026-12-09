@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-09 16:02",
+  "runs": [
+    {
+      "prompt": "report_prompt_v2.md",
+      "sprint": "sprint1",
+      "seconds": 45.483,
+      "provider": "local-gguf",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "error": "",
+      "checked": 36,
+      "semantic": 7,
+      "style": 0
+    },
+    {
+      "prompt": "report_prompt_v2.md",
+      "sprint": "sprint2",
+      "seconds": 45.01,
+      "provider": "local-gguf",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "error": "",
+      "checked": 27,
+      "semantic": 0,
+      "style": 0
+    }
+  ]
+}

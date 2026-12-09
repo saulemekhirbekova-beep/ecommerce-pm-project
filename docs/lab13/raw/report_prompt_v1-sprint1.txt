@@ -1,0 +1,9 @@
+The provided JSON data appears to be a project plan for a sprint in a software development project. The sprint is named "1-спринт" and has a start date of 2026-11-16 and an end date of 2026-11-20. The sprint has 6 planned issues, but only 6 of them are open (meaning they are not yet closed). The issues are labeled as "story", "mvp", "size-s", "user-story", "priority-high". The sprint is in the "open" state, meaning it has not yet been completed.
+
+The sprint has 0 pull requests and 0 commits. The sprint is blocked by 6 issues, but the blocked note is missing. The sprint is in progress, but the in progress note is also missing.
+
+The sprint has 6 open issues, and the issues are labeled as "story", "mvp", "size-s", "user-story", "priority-high". The issues are closed on 2026-12-08, and they are labeled as "story", "mvp", "size-s", "user-story", "priority-high".
+
+The sprint is in the "open" state, meaning it has not yet been completed. The sprint has 0 pull requests and 0 commits. The sprint is blocked by 6 issues, but the blocked note is missing. The sprint is in progress, but the in progress note is also missing.
+
+The sprint has 6 open issues, and the issues are labeled as "story", "mvp", "size-s", "user-story", "priority-high". The issues are closed on 2026-12-08, and they

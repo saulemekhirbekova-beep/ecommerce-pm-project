@@ -1,0 +1,38 @@
+name: weekly-status
+
+on:
+  schedule:
+    - cron: "0 10 * * 5"
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ${{ vars.PM_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Статус есебі
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          PM_RUNTIME: ${{ vars.PM_RUNNER && 'local' || 'github' }}
+          PM_OLLAMA_URL: ${{ vars.OLLAMA_BASE_URL || 'http://127.0.0.1:11434/api/generate' }}
+          PM_OLLAMA_MODEL: qwen2.5:3b
+          PM_DISABLE_LOCAL: "1"
+        run: python scripts/weekly_status.py --prompts report_prompt_v2.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-status
+          path: |
+            docs/lab13/facts.json
+            docs/lab13/sprint1_report_v2.md
+            docs/lab13/sprint2_report_v2.md
+            docs/lab13/verification_auto.md
+            docs/lab13/prompt_comparison.md
+          if-no-files-found: warn

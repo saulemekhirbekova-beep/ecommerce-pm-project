@@ -1,0 +1,21 @@
+The provided JSON data appears to be a project management information for a sprint in a software development project. Let's break down the key points:
+
+1. Sprint ID: "sprint1"
+2. Sprint Name: "1-спринт"
+3. Sprint Source: "docs/lab09/sprint_1_plan.md"
+4. Sprint Start: "2026-11-16"
+5. Sprint End: "2026-11-20"
+6. Sprint Calendar Note: "Бұл күндер ЛЗ 9 құжатында симуляция деп жазылған. GitHub Milestone емес. Күн ойдан қойылмады, құжаттан алынды."
+7. Sprint Planned: 6
+8. Sprint Open: 0
+9. Sprint Closed: 6
+10. Sprint Missing: []
+11. Sprint Issues: 6 issues, including:
+    - "Қонақ мәзірді құпия сөзсіз ашады"
+    - "Қызметкер өз рөлімен кіреді"
+    - "Даяшы үстелге тапсырыс ашады"
+    - "Аспаз тапсырыс күйін ауыстырады"
+    - "Кассир төлемді белгілейді"
+    - "Қонақ пікір қалдырады"
+12. Sprint Pulls: 0
+13. Sprint
